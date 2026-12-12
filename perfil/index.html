@@ -132,6 +132,7 @@ label.lb{display:block;font-weight:700;margin:4px 2px 8px;color:var(--mut)}
 #banner{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;text-align:center}
 #banner span{display:block;margin-top:6px;font:800 clamp(18px,5vw,26px)/1.1 'Barlow Condensed',sans-serif;color:#fff;text-shadow:0 2px 0 rgba(20,50,30,.8);opacity:0}
 #banner.show span{animation:pop 1.8s ease-out}
+#banner.red b{text-shadow:0 5px 0 #7a1410,0 0 24px rgba(0,0,0,.35)}
 #banner b{display:block;font:900 clamp(44px,12vw,96px)/.95 'Barlow Condensed',sans-serif;color:var(--bc,var(--cy));text-shadow:0 5px 0 rgba(20,50,30,.75);opacity:0;padding:0 10px}
 #banner.show b{animation:pop 1.8s ease-out}
 #banner.show.long b,#banner.show.long span{animation:pop 2.8s ease-out}
@@ -429,17 +430,17 @@ function resolve(g,ok){
  const r=g.r,gs=r.gs,w=gs.w,P=g.P;
  if(r.bonus){
   if(ok){const pts=[10,8,6,4,2][r.rv.length-1]||2;ev(g,'+'+pts,'#4dd6e3');addLog(g,`${P[w].n} acertou o bônus: +${pts}`);r.s='done';r.res={ok:1,w,pts};move(g,w,pts)}
-  else{ev(g,'ERROU','#ff8a2a',P[w].n);addLog(g,`${P[w].n} errou o bônus`);endBonus(g,{ok:0,w})}
+  else{ev(g,'ERROU','#e2463b',P[w].n);addLog(g,`${P[w].n} errou o bônus`);endBonus(g,{ok:0,w})}
   return}
  if(ok){const used=r.rv.length,gp=20-used;r.s='done';r.res={ok:1,w,gp,mp:used};ev(g,'ACERTOU!','#4dd6e3',P[w].n);addLog(g,`${P[w].n} acertou com ${used} ${used===1?'dica':'dicas'}: +${gp}. Mediador +${used}`);if(move(g,w,gp))return;if(move(g,g.m,used))return;if(gp>0&&qset(g.len).has(P[w].p))r.bf=P[w].id;return}
- if(gs.bl){ev(g,'ERROU','#ff8a2a',P[w].n);addLog(g,`Ficha azul de ${P[w].n}: “${gs.x}” não era`);r.s=gs.pv;r.gs=null;return}
- ev(g,'ERROU','#ff8a2a',P[w].n);addLog(g,`${P[w].n} chutou “${gs.x}” e errou`);afterMiss(g)
+ if(gs.bl){ev(g,'ERROU','#e2463b',P[w].n);addLog(g,`Ficha azul de ${P[w].n}: “${gs.x}” não era`);r.s=gs.pv;r.gs=null;return}
+ ev(g,'ERROU','#e2463b',P[w].n);addLog(g,`${P[w].n} chutou “${gs.x}” e errou`);afterMiss(g)
 }
 const DUR={pick:30,guess:45,target:20,judge:40,done:25};
 function stamp(g){const r=g.r,k=g.ph==='play'&&r?[g.rd,r.bonus,r.s,r.t,r.rv.length,g.ek].join(':'):'';if(k===g.tk)return;g.tk=k;const d=k?DUR[r.s]||0:0;g.dd=d;g.dl=d?Date.now()+d*1000:0}
 function timeoutAct(g){
  const r=g.r,P=g.P;if(!r)return;const nm=i=>(P[i]||{}).n||'?';
- if(r.s==='pick'||r.s==='guess'){ev(g,'TEMPO!','#ff8a2a',nm(r.t));addLog(g,`${nm(r.t)} demorou e perdeu a vez`);if(r.bonus)endBonus(g,{ok:0,w:r.t});else afterMiss(g)}
+ if(r.s==='pick'||r.s==='guess'){ev(g,'TEMPO!','#e2463b',nm(r.t));addLog(g,`${nm(r.t)} demorou e perdeu a vez`);if(r.bonus)endBonus(g,{ok:0,w:r.t});else afterMiss(g)}
  else if(r.s==='target'){const o=P.map((p,i)=>i).filter(i=>i!==r.t);apply(g,P[r.t].id,{t:'target',i:o[Math.floor(Math.random()*o.length)]})}
  else if(r.s==='judge'){addLog(g,'O mediador não respondeu a tempo');resolve(g,false)}
  else if(r.s==='done'){apply(g,P[g.m].id,{t:'next'})}
@@ -735,7 +736,7 @@ requestAnimationFrame(loop);
 
 function banner(g){
  if(!g.ev)return;if(lastEk===null){lastEk=g.ev.k;if(!g.ev.l)return}else{if(g.ev.k===lastEk)return;lastEk=g.ev.k}
- const b=$('#banner'),t=b.querySelector('b');t.textContent=g.ev.x;b.classList.toggle('long',!!g.ev.l);bannerUntil=Date.now()+(g.ev.l?2800:1850);const my=DEMO?0:LOCAL?-9:g.P.findIndex(p=>p.id===myPid),me=g.ev.n&&my>=0&&g.P[my]&&g.P[my].n===g.ev.n&&!LOCAL||(DEMO&&g.ev.n===g.P[0].n);b.querySelector('span').textContent=g.ev.n?(me?'você':g.ev.n):'';b.style.setProperty('--bc',g.ev.c||'#4dd6e3');b.classList.remove('show');void b.offsetWidth;b.classList.add('show');
+ const b=$('#banner'),t=b.querySelector('b');t.textContent=g.ev.x;b.classList.toggle('long',!!g.ev.l);b.classList.toggle('red',g.ev.c==='#e2463b');bannerUntil=Date.now()+(g.ev.l?2800:1850);const my=DEMO?0:LOCAL?-9:g.P.findIndex(p=>p.id===myPid),me=g.ev.n&&my>=0&&g.P[my]&&g.P[my].n===g.ev.n&&!LOCAL||(DEMO&&g.ev.n===g.P[0].n);b.querySelector('span').textContent=g.ev.n?(me?'você':g.ev.n):'';b.style.setProperty('--bc',g.ev.c||'#4dd6e3');b.classList.remove('show');void b.offsetWidth;b.classList.add('show');
 }
 function hudHtml(g){
  const r=g.r,P=g.P;
@@ -833,7 +834,7 @@ function sayBubble(i,name,text){const box=$('#says'),p=G&&G.P[i],key=p?p.id:'_'+
  const o={el,pid:p?p.id:null};o.t=setTimeout(()=>{el.classList.add('out');setTimeout(()=>{el.remove();if(BUBS[key]===o)delete BUBS[key]},400)},5000);BUBS[key]=o;if(!bubLoop){bubLoop=true;placeBubs()}}
 function placeBubs(){const keys=Object.keys(BUBS);if(!keys.length){bubLoop=false;return}const bw=$('#bw').getBoundingClientRect(),used=[];
  for(const k of keys){const o=BUBS[k],w=o.el.offsetWidth,h=o.el.offsetHeight;let x=bw.width/2,y=60;const a=o.pid&&PA[o.pid];
-  if(a&&a.el){const r=a.el.getBoundingClientRect();x=r.left-bw.left+r.width/2;y=r.top-bw.top-4}
+  if(a&&a.el&&pos[o.pid]&&BD){const sv=$('#board').getBoundingClientRect(),sc=BD.s||1;x=sv.left-bw.left+pos[o.pid][0]*sc;y=sv.top-bw.top+(pos[o.pid][1]-BD.tr*1.25)*sc}
   const L=Math.max(6,Math.min(bw.width-w-6,x-w/2));let T=Math.max(6,Math.min(bw.height-h-14,y-h-8));for(let n=0;n<4;n++){const hit=used.find(u=>L<u[0]+u[2]&&u[0]<L+w&&T<u[1]+u[3]+6&&u[1]<T+h+6);if(!hit)break;T=hit[1]-h-10;if(T<6){T=hit[1]+hit[3]+10}}used.push([L,T,w,h]);o.el.style.transform=`translate(${L.toFixed(0)}px,${T.toFixed(0)}px)`;o.el.style.setProperty('--tx',Math.max(14,Math.min(w-14,x-L)).toFixed(0)+'px')}
  requestAnimationFrame(placeBubs)}
 function hearSays(ps){
