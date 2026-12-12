@@ -195,8 +195,8 @@ dialog::backdrop{background:rgba(10,30,20,.6)}
 }
 }
 @media(prefers-reduced-motion:reduce){.act.need,#alert.on,#alert b,#alert span{animation:none}#alert.on{background:rgba(255,138,42,.2)}.pw.act .ring,.flag,.puff{animation:none}#banner.show b{animation:none;opacity:1}.btn{transition:none}}
-body.ingame{overflow:hidden;overscroll-behavior:none}
-#game.on{position:fixed;inset:0;height:auto!important}
+html.ingame,body.ingame{height:100%;overflow:hidden;overscroll-behavior:none}
+#game.on{position:fixed;left:0;right:0;top:0;height:100%}
 </style>
 </head>
 <body>
@@ -494,8 +494,11 @@ let myPid=store.get('perfil.pid');if(!myPid||!/^p[a-z0-9]{6,}$/.test(myPid)){myP
 const me={n:store.get('perfil.n')||'',a:+(store.get('perfil.a')||0)||0};
 let DEMO=false,botT=0,botV=-1,scr='home',LOCAL=false,G=null,CODE='',roomApi=null,roomState='wait',nroom=null,q=[],mySeq=0,busy=false,busyT=0,hostSeen=0,online=new Set(),joinAt=0,showAns=false,blueWho=null,lastEk=null,profMode='create',lplayers=[],lLen=130,lAv=0,lastAct='';
 
-function show(s){scr=s;for(const id of['home','prof','lobby','lset','game'])$('#'+id).classList.toggle('on',id===s);document.body.classList.toggle('ingame',s==='game');window.scrollTo(0,0)}
-const fixScroll=()=>{if(scr==='game'&&(window.scrollY||document.documentElement.scrollTop||document.body.scrollTop)){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}};document.addEventListener('focusout',()=>setTimeout(fixScroll,120));if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(fixScroll,120));
+function show(s){scr=s;for(const id of['home','prof','lobby','lset','game'])$('#'+id).classList.toggle('on',id===s);document.body.classList.toggle('ingame',s==='game');document.documentElement.classList.toggle('ingame',s==='game');window.scrollTo(0,0);fitVV()}
+function fitVV(){const g=document.getElementById('game'),vv=window.visualViewport;if(!g)return;if(scr!=='game'||!vv){g.style.top='';g.style.height='';return}g.style.top=Math.max(0,vv.offsetTop)+'px';g.style.height=vv.height+'px'}
+const fixScroll=()=>{if(scr!=='game')return;const ae=document.activeElement,typing=ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA');if(!typing&&(window.scrollY||document.documentElement.scrollTop||document.body.scrollTop)){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}fitVV()};
+document.addEventListener('focusout',()=>{setTimeout(fixScroll,150);setTimeout(fixScroll,450)});
+if(window.visualViewport){visualViewport.addEventListener('resize',fixScroll);visualViewport.addEventListener('scroll',fixScroll)}addEventListener('resize',fixScroll);
 const amHost=()=>!LOCAL&&G&&G.host===myPid;
 
 /* ---------- rede ---------- */
