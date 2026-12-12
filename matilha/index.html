@@ -205,7 +205,7 @@ html.ingame,body.ingame{height:100%;overflow:hidden;overscroll-behavior:none}
     <input class="txt" id="iCode" maxlength="4" placeholder="CÓDIGO" autocomplete="off" aria-label="Código da sala">
     <button class="btn" id="bJoin" disabled><b>ENTRAR</b></button>
    </div>
-   <button class="btn cy" id="bDemo"><b>JOGAR DEMO</b><span>Você e 4 bots, para pegar o jeito</span></button>
+   <button class="btn cy" id="bDemo"><b>JOGAR DEMO</b><span>Você e 8 bots, para pegar o jeito</span></button>
    <button class="btn sm" id="bHow">Como jogar</button>
    <p class="note" id="net">Ligando o modo online…</p>
   </div>
@@ -979,14 +979,14 @@ $('#lobby').addEventListener('click',e=>{
  if(e.target.closest('#lStart'))send({t:'start'})});
 
 /* ---------- demo com bots ---------- */
-const BOTN=['Bia','Téo','Lua','Zeca'];let BOT={};
+const BOTN=['Bia','Téo','Lua','Zeca','Nina','Dudu','Lola','Fred'];let BOT={};
 function startDemo(){
  LOCAL=true;DEMO=true;const g=newGame('demo','local'),free=[0,1,2,3,4,5,6,7,8].filter(i=>i!==me.a);
  apply(g,'l0',{t:'join',n:me.n||'Você',a:me.a},true);
- BOTN.forEach((n,i)=>apply(g,'b'+i,{t:'join',n:n+' (bot)',a:free[i*2]},true));
+ BOTN.slice(0,8).forEach((n,i)=>g.P.push({id:'b'+i,n:n+' (bot)',a:free[i]}));
  resetView();BOT={};
  apply(g,'local',{t:'start'},true);
- const meCat=Math.random()<.3;g.P.forEach(p=>p.cat=0);if(meCat)g.P[0].cat=1;else g.P[1+Math.floor(Math.random()*4)].cat=1;g.P.forEach(p=>{if(p.cat)g.kc[p.id]=Date.now()+FIRSTCD});
+ const meCat=Math.random()<.3,nb=g.P.length-1,bc=shuffleA([...Array(nb).keys()].map(i=>i+1)).slice(0,meCat?1:2);g.P.forEach(p=>p.cat=0);if(meCat)g.P[0].cat=1;bc.forEach(i=>g.P[i].cat=1);g.P.forEach(p=>{if(p.cat)g.kc[p.id]=Date.now()+FIRSTCD});
  G=g;show('game');render();$('#hint').classList.remove('hide');
 }
 function botsUpdate(dt){
