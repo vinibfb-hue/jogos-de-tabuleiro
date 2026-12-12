@@ -446,12 +446,13 @@ function send(a){
 async function goOnline(code,create){
  if(!roomApi)return;LOCAL=false;DEMO=false;CODE=code;G=null;q=[];busy=false;lastEk=null;lastAct='';joinAt=Date.now();hostSeen=Date.now();
  try{location.hash=code}catch(e){}
- show('lobby');$('#lCode').textContent=code.toUpperCase();$('#lMsg').textContent='Conectando ao caso…';$('#lP').innerHTML='';$('#lMe').innerHTML='';$('#lHost').innerHTML='';$('#lMe').dataset.k='';$('#lHost').dataset.k='';
+ show('lobby');shortLink(code);$('#lCode').textContent=code.toUpperCase();$('#lMsg').textContent='Conectando ao caso…';$('#lP').innerHTML='';$('#lMe').innerHTML='';$('#lHost').innerHTML='';$('#lMe').dataset.k='';$('#lHost').dataset.k='';
  try{nroom=await roomApi.join('detetive-'+code)}catch(e){$('#lMsg').textContent='Não deu para entrar na sala agora. Tente de novo em instantes.';return}
  nroom.onPeers(()=>sync(),()=>{});
  if(create){const g=newGame(code,myPid);apply(g,myPid,{t:'join',n:me.n,a:me.a});G=g;pub()}else send({t:'join',n:me.n,a:me.a});
  render()
 }
+let SHORT={};function shortLink(code){if(!LINK||!code||SHORT[code])return;const url=LINK+'#'+code,base='gamenight_detetive_'+code;let n=0;const tryOne=alias=>{const cb='gnCb'+Date.now()+(n++),sc=document.createElement('script');let t=setTimeout(()=>fin(null),6000);function fin(r){clearTimeout(t);try{delete window[cb]}catch(e){window[cb]=undefined}sc.remove();if(r&&r.shorturl){SHORT[code]=r.shorturl;return}if(r&&r.errorcode===2&&n<3)tryOne(n===1?base+'_'+Math.random().toString(36).slice(2,4):'')}window[cb]=fin;sc.onerror=()=>fin(null);sc.src='https://is.gd/create.php?format=json&callback='+cb+'&url='+encodeURIComponent(url)+(alias?'&shorturl='+alias:'');document.head.appendChild(sc)};tryOne(base)}
 function leaveRoom(){if(nroom){nroom.leave().catch(()=>{});nroom=null}clearTimeout(botT);G=null;LOCAL=false;DEMO=false;CODE='';joinAt=0;closeSheet();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}show('home')}
 const roomP=Promise.resolve(window.mqtt?mqttRoomApi():null);
 roomP.then(r=>{roomApi=r||null;roomState=r?'ok':'none';updNet()});
@@ -662,7 +663,7 @@ $('#pBack').onclick=()=>show('home');
 $('#pGo').onclick=()=>{const n=$('#iName').value.trim().slice(0,14);if(!n){$('#iName').focus();return}me.n=n;store.set('det.n',n);store.set('det.a',String(me.a));
  if(profMode==='create'){const ab='abcdefghjkmnpqrstuvwxyz';let c='';for(let i=0;i<4;i++)c+=ab[Math.floor(Math.random()*ab.length)];goOnline(c,true)}else goOnline(CODE,false)};
 $('#iName').addEventListener('keydown',e=>{if(e.key==='Enter')$('#pGo').click()});
-$('#lInv').onclick=()=>{const c=CODE.toUpperCase(),txt=LINK?`Tem um crime pra resolver! Bora jogar Detetive: entra por aqui: ${LINK}#${CODE} (sala ${c})`:`Tem um crime pra resolver! Bora jogar Detetive: abre o jogo no Claude, toca em Entrar e digita ${c}`;
+$('#lInv').onclick=()=>{const c=CODE.toUpperCase(),txt=LINK?`Tem um crime pra resolver! Bora jogar Detetive: entra por aqui: ${SHORT[CODE]||LINK+'#'+CODE} (sala ${c})`:`Tem um crime pra resolver! Bora jogar Detetive: abre o jogo no Claude, toca em Entrar e digita ${c}`;
  const done=()=>{$('#lInvMsg').textContent='Convite copiado. Cola no grupo dos amigos.'};try{navigator.clipboard.writeText(txt).then(done,()=>{$('#lInvMsg').textContent=txt})}catch(e){$('#lInvMsg').textContent=txt}};
 $('#lExit').onclick=()=>{if(G&&!amHost())send({t:'leave'});setTimeout(leaveRoom,300)};
 $('#gExit').onclick=()=>leaveRoom();
