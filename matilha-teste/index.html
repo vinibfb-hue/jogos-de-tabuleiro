@@ -79,9 +79,8 @@ label.lb{display:block;font-weight:700;margin:4px 2px 8px;color:var(--mut)}
 #tlist .dn{color:#7ddc6a;text-decoration:line-through;opacity:.8}
 #tlist.cat b{color:#ff8a80}
 #tlist.min div{display:none}
-#acts{position:absolute;right:10px;bottom:max(14px,env(safe-area-inset-bottom));z-index:3;display:grid;grid-template-columns:80px 80px;grid-template-rows:80px 80px;gap:10px}
-#aKill{grid-area:1/2}#aUse{grid-area:2/2}#aRep{grid-area:2/1}#aVent{grid-area:1/1}
-#aEmg{position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:3}
+#acts{position:absolute;right:10px;bottom:max(14px,env(safe-area-inset-bottom));z-index:3;display:grid;grid-template-columns:80px 80px;grid-template-rows:80px 80px 80px;gap:12px}
+#aKill{grid-area:2/2}#aUse{grid-area:3/2}#aRep{grid-area:3/1}#aVent{grid-area:2/1}#aEmg{grid-area:2/2}#aEmg.up{grid-area:1/2}
 .ab{width:80px;height:80px;border-radius:50%;border:4px solid rgba(255,255,255,.85);background:#3c4790;color:#fff;font:900 14px/1 'Barlow Condensed',sans-serif;letter-spacing:.2px;cursor:pointer;display:grid;place-items:center;align-content:center;gap:2px;box-shadow:0 5px 0 rgba(0,0,0,.35);position:relative}
 .ab svg{width:34px;height:34px}
 .ab.off{opacity:.38;cursor:default}.ab{touch-action:none}
@@ -251,8 +250,8 @@ html.ingame,body.ingame{height:100%;overflow:hidden;overscroll-behavior:none}
   <button class="ab kill" id="aKill" hidden></button>
   <button class="ab rep" id="aRep" hidden></button>
   <button class="ab vent" id="aVent" hidden></button>
+  <button class="ab emg" id="aEmg" hidden></button>
  </div>
- <button class="ab emg" id="aEmg" hidden></button>
  <div id="joy"><i></i></div>
  <div id="hint">Arraste o dedo na tela para andar</div>
  <div id="toast" role="status"></div>
@@ -740,7 +739,7 @@ function updActs(){
  if(p.cat&&p.al){const vs=g.P.filter(q=>q.al&&!q.cat&&!q.gone&&q.id!==myId()).map(q=>{const d=DP[q.id]||POS[q.id];return d?{x:d.x,y:d.y,id:q.id}:null}).filter(Boolean);near.vic=nearest(vs,KR);cd=Math.max(0,Math.ceil((((g.kc||{})[myId()]||0)-hostNow())/1000))||0;for(const v of VENTS){if(Math.hypot(v.a.x-me.x,v.a.y-me.y)<=VR)near.vent=v.b;else if(Math.hypot(v.b.x-me.x,v.b.y-me.y)<=VR)near.vent=v.a}}
  const k=[!p.cat,!!near.task,p.al,!!near.body,!!near.bell,p.cat&&p.al,!!near.vic,cd,!!near.vent].join(',');if(k===actK)return;actK=k;
  const u=$('#aUse'),kl=$('#aKill'),rp=$('#aRep'),em=$('#aEmg'),vt=$('#aVent');
- u.hidden=p.cat&&!LIVE();u.classList.toggle('off',!near.task);rp.hidden=!p.al;rp.classList.toggle('off',!near.body);em.hidden=!near.bell||!!near.body;vt.hidden=!near.vent;
+ u.hidden=p.cat&&!LIVE();u.classList.toggle('off',!near.task);rp.hidden=!p.al;rp.classList.toggle('off',!near.body);em.hidden=!near.bell||!!near.body;vt.hidden=!near.vent;em.classList.toggle('up',!!(p.cat&&p.al));
  kl.hidden=!(p.cat&&p.al);kl.classList.toggle('off',!near.vic||cd>0);const ce=kl.querySelector('em');ce.hidden=!cd;ce.textContent=cd;
 }
 const onTap=(id,fn)=>{const b=$(id);let t=0;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();t=Date.now();actK='';updActs();fn()});b.addEventListener('click',()=>{if(Date.now()-t>700){actK='';updActs();fn()}})};
