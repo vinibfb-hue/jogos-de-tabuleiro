@@ -674,7 +674,7 @@ function pawnEl(a,p){
 function puff(x,y){const fx=$('#fx');if(!fx||RM)return;const c=document.createElementNS(NS,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y+4);c.setAttribute('r',BD.tr*.9);c.setAttribute('class','puff');fx.appendChild(c);setTimeout(()=>c.remove(),550)}
 const pos={};let pawnDirty=true,cw=0,ch=0;
 {const bw=$('#bw');const mz=()=>{cw=bw.clientWidth;ch=bw.clientHeight;if(BD)BD.s=0};try{new ResizeObserver(mz).observe(bw)}catch(e){addEventListener('resize',mz)}mz()}
-function hopStart(a,now){const d=Math.sign(a.tgt-a.cur),rem=Math.abs(a.tgt-a.cur);a.hop={from:a.cur,to:a.cur+d,t0:now,dur:rem>12?140:rem>5?180:240}}
+function hopStart(a,now){const d=Math.sign(a.tgt-a.cur),rem=Math.abs(a.tgt-a.cur);a.hop={from:a.cur,to:a.cur+d,t0:now,dur:rem>12?260:rem>5?320:380}}
 function updatePawns(now){
  const g=G,C=BD.cells,tr=BD.tr,base=Math.max(.62,Math.min(1.1,tr/15)),act=g.ph==='play'?actorIdx(g):-1,still={};let moving=null;
  g.P.forEach(p=>{const a=PA[p.id];if(!a)return;

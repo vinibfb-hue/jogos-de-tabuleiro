@@ -526,7 +526,7 @@ function frame(now){
  g.P.forEach((p,i)=>{const a=PA[p.id];if(!a)return;
   if(!a.el){const el=document.createElementNS(NS,'g');el.setAttribute('class','pw');el.dataset.id=p.id;el.innerHTML=`<ellipse class="psh" rx="15" ry="7" cy="14" fill="rgba(0,0,0,.45)"/><g class="pb"><circle class="ring" r="23"/>${face(p.a)}</g>`;$('#pawns').appendChild(el);a.el=el;a.pb=el.querySelector('.pb');a.a=p.a}
   else if(a.a!==p.a){a.pb.innerHTML=`<circle class="ring" r="23"/>${face(p.a)}`;a.a=p.a}
-  if(!a.hop&&a.q.length){const nx=a.q.shift();a.hop={from:a.xy.slice(),to:pointFor(i,nx.n),t0:now,dur:nx.big?650:(a.q.length>6?150:210),big:nx.big}}
+  if(!a.hop&&a.q.length){const nx=a.q.shift();a.hop={from:a.xy.slice(),to:pointFor(i,nx.n),t0:now,dur:nx.big?850:(a.q.length>6?280:340),big:nx.big}}
   let h=0;
   if(a.hop){const t=Math.min(1,(now-a.hop.t0)/a.hop.dur),e=t<.5?2*t*t:1-((-2*t+2)**2)/2;a.xy=[a.hop.from[0]+(a.hop.to[0]-a.hop.from[0])*e,a.hop.from[1]+(a.hop.to[1]-a.hop.from[1])*e];h=Math.sin(Math.PI*t)*(a.hop.big?40:12);if(t>=1){a.xy=a.hop.to.slice();a.hop=null;puff(a.xy[0],a.xy[1]);pawnDirty=true}}
   else a.xy=pointFor(i,p.pos);
