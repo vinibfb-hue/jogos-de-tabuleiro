@@ -132,6 +132,10 @@ label.lb{display:block;font-weight:700;margin:4px 2px 8px;color:var(--mut)}
 @media(max-width:440px){.hud .cnt{display:none}.hud{gap:4px;padding-left:10px}.hud .ib{min-width:36px}.hud .ib.mic{padding:0 8px}.hud .cat{font-size:20px}#hudc{gap:6px}.hud .med>span{font-size:0}.hud .med b{font-size:13px;max-width:5.2em}.hud .med svg{width:24px;height:24px}}
 #guess{position:fixed;inset:0;z-index:15;display:none;place-items:center;align-content:center;gap:10px;pointer-events:none;background:rgba(18,36,22,.62);text-align:center;padding:20px}
 #guess.on{display:grid;animation:gfade .25s ease-out}
+#guess.med{bottom:auto;height:min(58vh,560px);background:linear-gradient(rgba(18,36,22,.7),rgba(18,36,22,.25));gap:6px}
+#guess.med .gav svg{width:96px;height:96px}
+#guess.med .gq b{font-size:clamp(24px,7vw,32px)}
+#guess.med .gv.wait{color:#fff;background:#3d9bff;border-radius:12px;padding:6px 14px;font-weight:800}
 #guess.out{opacity:0;transition:opacity .3s}
 @keyframes gfade{from{opacity:0}}
 #guess .gav{animation:gjump .6s cubic-bezier(.3,1.5,.5,1)}
@@ -566,7 +570,7 @@ function alertFor(g){
  const a=actorIdx(g),my=DEMO?0:LOCAL?a:g.P.findIndex(p=>p.id===myPid),mine=a===my&&a>=0;
  const wait=Math.max(0,bannerUntil-Date.now())||(pawnsMoving()?1:0);if(!mine){$('#act').classList.remove('need');clearTimeout(alertT)}
  const k=g.tk+':'+a;if(!mine||k===alertK){if(mine&&!wait&&!alertT)$('#act').classList.toggle('need',!busy);return}alertK=k;clearTimeout(alertT);alertT=0;
- const big=g.r.s==='judge'||(g.r.s==='pick'&&(!g.r.bonus||g.r.rv.length===0));if(!big){if(!wait)$('#act').classList.toggle('need',!busy);return}
+ const big=g.r.s==='pick'&&(!g.r.bonus||g.r.rv.length===0);if(!big){if(!wait)$('#act').classList.toggle('need',!busy);return}
  if(wait){$('#act').classList.remove('need');const tk=g.tk;const step=()=>{if(!G||G.tk!==tk){alertT=0;return}const w=bannerUntil-Date.now();if(w>0){alertT=setTimeout(step,w+300);return}if(pawnsMoving()){alertT=setTimeout(step,200);return}alertT=setTimeout(()=>{alertT=0;if(G&&G.tk===tk)showAlert(G,a)},350)};step();return}
  showAlert(g,a)}
 function pawnsMoving(){for(const id in PA){const x=PA[id];if(x.hop||x.cur!==x.tgt)return true}return false}
@@ -832,7 +836,7 @@ function renderGame(){
  const hh=hudHtml(g);if(hh!==renderGame.h){renderGame.h=hh;$('#hudc').innerHTML=hh}
  const h=actHtml(g);if(h!==lastAct){const el=$('#act'),ae=document.activeElement,keep=ae&&el.contains(ae)&&ae.name==='x'?ae.value:null;el.innerHTML=h;lastAct=h;if(keep!==null){const ni=el.querySelector('input[name=x]');if(ni){ni.value=keep;ni.focus()}}}
  const ph=plHtml(g);if(ph!==renderGame.p){renderGame.p=ph;$('#pl').innerHTML=ph}
- banner(g);guessTick(g);
+ banner(g);guessTick(g);winVoice(g);
  if(g.tk!==tmrK){tmrK=g.tk||'';tmrD=g.dd||0;tmrS=(LOCAL||amHost())&&g.dl?g.dl-tmrD*1000:Date.now()}
  alertFor(g);tmrTick();
 }
@@ -901,9 +905,9 @@ sndUI();
 /* ---------- animação do chute: avatar grande + palpite + veredito ---------- */
 let gsT=[],gsPendK='',gsEvK=-1;
 function gsClear(){gsT.forEach(clearTimeout);gsT=[]}
-function gsOpen(w,x,name){$('#alert').classList.remove('on');const el=$('#guess'),P=G&&G.P[w];el.querySelector('.gav').innerHTML=P?tokSvg(P.a,150):'';el.querySelector('.gn').textContent=name||'';el.querySelector('.gq b').textContent='“'+x+'”';const v=el.querySelector('.gv');v.className='gv';v.textContent='';el.classList.remove('out');if(!el.classList.contains('on')){el.classList.add('on')}}
+function gsOpen(w,x,name){$('#guess').classList.remove('med');$('#alert').classList.remove('on');const el=$('#guess'),P=G&&G.P[w];el.querySelector('.gav').innerHTML=P?tokSvg(P.a,150):'';el.querySelector('.gn').textContent=name||'';el.querySelector('.gq b').textContent='“'+x+'”';const v=el.querySelector('.gv');v.className='gv';v.textContent='';el.classList.remove('out');if(!el.classList.contains('on')){el.classList.add('on')}}
 function gsHide(){const el=$('#guess');if(!el.classList.contains('on'))return;el.classList.add('out');gsT.push(setTimeout(()=>{el.classList.remove('on','out')},300))}
-function guessPending(g){const r=g.r,gs=r.gs,k=g.tk;if(gsPendK===k)return;gsPendK=k;gsClear();const my=DEMO?0:LOCAL?-9:g.P.findIndex(p=>p.id===myPid);gsOpen(gs.w,gs.x,(gs.w===my?'Você':g.P[gs.w].n)+' chutou');const v=$('#guess .gv');v.className='gv wait';v.textContent=(g.m===my&&!LOCAL)||(LOCAL&&!DEMO)?'Confira no painel abaixo':(g.P[g.m].n+' está conferindo…');sfx('drum')}
+function guessPending(g){const r=g.r,gs=r.gs,k=g.tk;if(gsPendK===k)return;gsPendK=k;gsClear();const my=DEMO?0:LOCAL?-9:g.P.findIndex(p=>p.id===myPid);gsOpen(gs.w,gs.x,(gs.w===my?'Você':g.P[gs.w].n)+' chutou');const judge=(g.m===my&&my>=0)||(LOCAL&&!DEMO);$('#guess').classList.toggle('med',judge);const v=$('#guess .gv');v.className='gv wait';v.textContent=judge?'Você é o mediador: confira abaixo':(g.P[g.m].n+' está conferindo…');sfx('drum')}
 function guessShow(g){const e=g.ev,q=e.g,el=$('#guess'),pend=el.classList.contains('on')&&!el.classList.contains('out');gsClear();const my=DEMO?0:LOCAL?-9:g.P.findIndex(p=>p.id===myPid);
  if(!pend){gsOpen(q.w,q.x,(q.w===my?'Você':g.P[q.w].n)+' chutou');sfx('drum')}
  const d1=pend?350:1100;bannerUntil=Date.now()+d1+1900;
@@ -914,6 +918,13 @@ function guessTick(g){
  if(g.ph==='play'&&g.r&&g.r.s==='judge'&&g.r.gs){guessPending(g);return false}
  if(gsPendK&&!(g.r&&g.r.s==='judge')&&!gsT.length){gsPendK='';gsHide()}
  return false}
+/* ---------- voz de vitória (voz do próprio navegador, grátis) ---------- */
+let winSaid='';
+function speak(t){try{if(!sndOn||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';const v=speechSynthesis.getVoices().find(v=>/^pt[-_]BR/i.test(v.lang));if(v)u.voice=v;u.rate=1.05;u.pitch=1.1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
+function winVoice(g){if(g.ph!=='over'||!g.win)return;const k=g.gn+':'+g.win+':'+g.code;if(k===winSaid)return;const first=winSaid==='';winSaid=k;if(first&&lastEk===null)return;
+ const my=DEMO?0:LOCAL?-9:g.P.findIndex(p=>p.id===myPid),w=g.P.findIndex(p=>p.id===g.win),me=w===my&&w>=0;
+ setTimeout(()=>speak(me||(LOCAL&&!DEMO)?(LOCAL&&!DEMO?g.P[w].n+', você ganhou esse caralho!':'Você ganhou esse caralho!'):g.P[w].n+' ganhou esse caralho!'),2600)}
 /* ---------- eventos ---------- */
 $('#bCreate').onclick=()=>{if(roomApi)openProf('create')};
 $('#bJoin').onclick=()=>{const c=$('#iCode').value.trim().toLowerCase().replace(/[^a-z]/g,'');if(c.length!==4){$('#iCode').focus();return}CODE=c;openProf('join')};
