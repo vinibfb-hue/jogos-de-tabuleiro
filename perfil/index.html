@@ -556,7 +556,7 @@ setInterval(()=>{const g=G;if(!g||!(LOCAL||amHost())||g.ph!=='play'||!g.dl||Date
 let tmrK='',tmrS=0,tmrD=0,alertK='';
 function tmrTick(){const el=$('#tmr'),g=G;if(!el)return;if(scr!=='game'||!g||g.ph!=='play'||!tmrD){el.classList.remove('on');return}
  const left=Math.max(0,tmrD-(Date.now()-tmrS)/1000),r=g.r,a=r.s==='done'?-1:actorIdx(g),my=DEMO?0:LOCAL?-2:g.P.findIndex(p=>p.id===myPid);
- if(a===my&&r.s!=='done'&&left<=5&&left>0){const sec=Math.ceil(left);if(sec!==tickS){tickS=sec;sfx('tick')}}
+ if(a===my&&left>0){if(r.s==='guess'){const st=left<=5?Math.ceil(left*2):Math.ceil(left),kk='g'+st;if(kk!==tickS){tickS=kk;sfx(st%2?'tic':'tac')}}else if(r.s!=='done'&&left<=5){const sec=Math.ceil(left);if(sec!==tickS){tickS=sec;sfx('tick')}}}
  el.classList.add('on');el.classList.toggle('low',left<=10);el.querySelector('b').style.width=(left/tmrD*100).toFixed(1)+'%';
  el.querySelector('span').textContent=(r.s==='done'?'Próxima rodada em ':(a===my||(LOCAL&&!DEMO))?(LOCAL&&!DEMO?'Tempo de '+((g.P[a]||{}).n||'')+': ':'Seu tempo: '):'Tempo de '+((g.P[a]||{}).n||'')+': ')+Math.ceil(left)+'s'}
 setInterval(tmrTick,250);
@@ -566,6 +566,7 @@ function alertFor(g){
  const a=actorIdx(g),my=DEMO?0:LOCAL?a:g.P.findIndex(p=>p.id===myPid),mine=a===my&&a>=0;
  const wait=Math.max(0,bannerUntil-Date.now())||(pawnsMoving()?1:0);if(!mine){$('#act').classList.remove('need');clearTimeout(alertT)}
  const k=g.tk+':'+a;if(!mine||k===alertK){if(mine&&!wait&&!alertT)$('#act').classList.toggle('need',!busy);return}alertK=k;clearTimeout(alertT);alertT=0;
+ const big=g.r.s==='judge'||(g.r.s==='pick'&&(!g.r.bonus||g.r.rv.length===0));if(!big){if(!wait)$('#act').classList.toggle('need',!busy);return}
  if(wait){$('#act').classList.remove('need');const tk=g.tk;const step=()=>{if(!G||G.tk!==tk){alertT=0;return}const w=bannerUntil-Date.now();if(w>0){alertT=setTimeout(step,w+300);return}if(pawnsMoving()){alertT=setTimeout(step,200);return}alertT=setTimeout(()=>{alertT=0;if(G&&G.tk===tk)showAlert(G,a)},350)};step();return}
  showAlert(g,a)}
 function pawnsMoving(){for(const id in PA){const x=PA[id];if(x.hop||x.cur!==x.tgt)return true}return false}
@@ -888,6 +889,8 @@ function sfx(k){if(!sndOn)return;const a=ac();if(!a||a.state!=='running')return;
  else if(k==='hop')tone(560+Math.random()*80,t,.07,'sine',.05,760);
  else if(k==='chat'){tone(1046,t,.08,'sine',.11);tone(1318,t+.07,.1,'sine',.11)}
  else if(k==='tick')tone(1250,t,.03,'square',.03);
+ else if(k==='tic'){tone(1600,t,.035,'triangle',.09);tone(3200,t,.015,'square',.015)}
+ else if(k==='tac'){tone(1150,t,.035,'triangle',.09);tone(2300,t,.015,'square',.015)}
  else if(k==='drum'){for(let i=0;i<9;i++)tone(140+(i%2)*20,t+i*.1,.08,'triangle',.07+i*.012)}
 }
 function sfxEv(x){x=String(x||'');if(/^ACERTOU|^\+\d/.test(x))sfx('right');else if(/^ERROU|^PERCA/.test(x))sfx('wrong');else if(/^TEMPO/.test(x))sfx('time');else if(/^VENCEU/.test(x))sfx('win');else if(/^VOLTE|\s-\d/.test(x))sfx('down');else if(/^CARTELA|^FICHA|^AVANCE|\s\+\d/.test(x))sfx('bonus')}
