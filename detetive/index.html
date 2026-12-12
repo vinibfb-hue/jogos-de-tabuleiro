@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <title>Detetive</title>
 <meta name="claude:search" content="Detetive: jogo de investigação online para jogar com amigos pelo celular, numa mansão sombria vista de cima. Cada jogador é um suspeito, rola os dados, anda pelos cômodos, dá palpites de quem, com o quê e onde, e os outros mostram cartas em segredo até alguém acusar certo. Tem bloco de anotações, demo contra bots e visual de mistério em roxo, vinho e dourado. Também chamado de jogo de dedução, mistério, assassinato na mansão.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -151,6 +151,8 @@ dialog::backdrop{background:rgba(5,4,10,.7)}
  .act{align-self:start;max-height:100%;overflow:auto}
 }
 @media(prefers-reduced-motion:reduce){.pw.act .ring,.rm.go .hl,.puff{animation:none}#banner.show b{animation:none;opacity:1}.btn{transition:none}}
+body.ingame{overflow:hidden;overscroll-behavior:none}
+#game.on{position:fixed;inset:0;height:auto!important}
 </style>
 </head>
 <body>
@@ -403,7 +405,8 @@ const rid=()=>Math.random().toString(36).slice(2,8)+Math.random().toString(36).s
 let myPid=store.get('det.pid');if(!myPid||!/^p[a-z0-9]{6,}$/.test(myPid)){myPid='p'+rid();store.set('det.pid',myPid)}
 const me={n:store.get('det.n')||'',a:+(store.get('det.a')||0)||0};
 let DEMO=false,LOCAL=false,botT=0,botV=-1,scr='home',G=null,CODE='',roomApi=null,roomState='wait',nroom=null,q=[],mySeq=0,busy=false,busyT=0,hostSeen=0,online=new Set(),joinAt=0,lastEk=null,profMode='create',lastAct='',sheetMode=null,selS=-1,selW=-1,selR=-1,sheetKey='',notes={},notesKey='';
-function show(s){scr=s;for(const id of['home','prof','lobby','game'])$('#'+id).classList.toggle('on',id===s);window.scrollTo(0,0)}
+function show(s){scr=s;for(const id of['home','prof','lobby','game'])$('#'+id).classList.toggle('on',id===s);document.body.classList.toggle('ingame',s==='game');window.scrollTo(0,0)}
+const fixScroll=()=>{if(scr==='game'&&(window.scrollY||document.documentElement.scrollTop||document.body.scrollTop)){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}};document.addEventListener('focusout',()=>setTimeout(fixScroll,120));if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(fixScroll,120));
 const amHost=()=>!LOCAL&&G&&G.host===myPid;
 const myIdx=()=>!G?-1:DEMO?0:G.P.findIndex(p=>p.id===myPid);
 
