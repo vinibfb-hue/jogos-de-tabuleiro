@@ -152,6 +152,21 @@ label.lb{display:block;font-weight:700;margin:4px 2px 8px;color:var(--mut)}
 #guess .gv.bad{color:#e2463b;text-shadow:0 5px 0 #7a1410;animation:gstamp .45s cubic-bezier(.3,1.6,.5,1),gshake .4s .45s}
 @keyframes gstamp{from{opacity:0;transform:scale(2.4) rotate(-12deg)}to{transform:rotate(-6deg)}}
 @keyframes gshake{0%,100%{transform:rotate(-6deg)}25%{transform:rotate(-6deg) translateX(-8px)}75%{transform:rotate(-6deg) translateX(8px)}}
+#party{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(255,210,63,.35),rgba(18,36,22,.82) 70%);cursor:pointer}
+#party.on{display:grid;animation:gfade .3s ease-out}
+#party.out{opacity:0;transition:opacity .45s}
+#party canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#party .pc{position:relative;display:grid;justify-items:center;gap:6px;text-align:center;padding:20px}
+#party .pav{position:relative;animation:pbounce 1s ease-in-out infinite}
+#party .pav::before{content:'';position:absolute;inset:-60px;z-index:-1;border-radius:50%;background:repeating-conic-gradient(rgba(255,226,120,.55) 0 12deg,transparent 12deg 24deg);animation:prays 8s linear infinite;-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+#party .pav svg{display:block;filter:drop-shadow(0 10px 0 rgba(0,0,0,.25))}
+#party .pt{font:900 clamp(48px,15vw,96px)/.95 'Barlow Condensed',sans-serif;color:#ffd23f;text-shadow:0 6px 0 #a07a00,0 0 30px rgba(0,0,0,.35);animation:apop2 .6s cubic-bezier(.3,1.6,.5,1)}
+#party .pn{font:800 clamp(22px,6.5vw,32px)/1.1 'Barlow Condensed',sans-serif;color:#fff;background:#2a4330;border-radius:14px;padding:8px 18px}
+#party .px{font:600 13px Barlow,sans-serif;color:#d8e8d8;margin-top:8px}
+@keyframes pbounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-16px) rotate(4deg)}}
+@keyframes prays{to{transform:rotate(360deg)}}
+@keyframes apop2{from{opacity:0;transform:scale(.3)}}
+@media(prefers-reduced-motion:reduce){#party .pav,#party .pav::before,#party .pt{animation:none}}
 #banner{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;text-align:center}
 #banner span{display:block;margin-top:6px;font:800 clamp(18px,5vw,26px)/1.1 'Barlow Condensed',sans-serif;color:#fff;text-shadow:0 2px 0 rgba(20,50,30,.8);opacity:0}
 #banner.show span{animation:pop 1.8s ease-out}
@@ -297,7 +312,7 @@ html.ingame,body.ingame{height:100%;overflow:hidden;overscroll-behavior:none}
  </div>
 </section>
 
-<section id="game"><div id="guess" aria-live="polite"><div class="gav"></div><div class="gn"></div><div class="gq"><b></b></div><div class="gv"></div></div><div id="alert" aria-live="assertive"><b></b><span></span></div>
+<section id="game"><div id="party" role="dialog" aria-live="assertive"><canvas></canvas><div class="pc"><div class="pav"></div><b class="pt"></b><span class="pn"></span><span class="px">Toque para fechar</span></div></div><div id="guess" aria-live="polite"><div class="gav"></div><div class="gn"></div><div class="gq"><b></b></div><div class="gv"></div></div><div id="alert" aria-live="assertive"><b></b><span></span></div>
  <div class="gw">
   <div class="hud"><div id="hudc"></div><button class="ib mic" id="mic" hidden aria-label="Chat da mesa"></button><button class="ib snd" id="snd" aria-label="Som"></button><button class="ib" id="gHow" aria-label="Regras">?</button><button class="ib" id="gExit" aria-label="Sair">✕</button></div>
   <div class="bw" id="bw"><svg id="board" role="img" aria-label="Tabuleiro. Arraste para mover, toque num peão ou numa casa."></svg><div id="banner"><div><b></b><span></span></div></div><div id="btoast" role="status"></div><div id="says" aria-live="polite"></div><form id="sayf" hidden><input name="x" maxlength="160" placeholder="Escreva para a mesa" autocomplete="off" aria-label="Mensagem para a mesa"><button style="background:#ff8a2a">Enviar</button><button type="button" id="sayx" style="background:#444;color:#fff">✕</button></form><button class="ib cam" id="camB">Ver tudo</button></div>
@@ -918,13 +933,30 @@ function guessTick(g){
  if(g.ph==='play'&&g.r&&g.r.s==='judge'&&g.r.gs){guessPending(g);return false}
  if(gsPendK&&!(g.r&&g.r.s==='judge')&&!gsT.length){gsPendK='';gsHide()}
  return false}
-/* ---------- voz de vitória (voz do próprio navegador, grátis) ---------- */
-let winSaid='';
-function speak(t){try{if(!sndOn||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';const v=speechSynthesis.getVoices().find(v=>/^pt[-_]BR/i.test(v.lang));if(v)u.voice=v;u.rate=1.05;u.pitch=1.1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
+/* ---------- festa de vitória: confete, avatar e parabéns ---------- */
+let winSaid='',partyRaf=0,partyT=0;
 function winVoice(g){if(g.ph!=='over'||!g.win)return;const k=g.gn+':'+g.win+':'+g.code;if(k===winSaid)return;const first=winSaid==='';winSaid=k;if(first&&lastEk===null)return;
- const my=DEMO?0:LOCAL?-9:g.P.findIndex(p=>p.id===myPid),w=g.P.findIndex(p=>p.id===g.win),me=w===my&&w>=0;
- setTimeout(()=>speak(me||(LOCAL&&!DEMO)?(LOCAL&&!DEMO?g.P[w].n+', você ganhou esse caralho!':'Você ganhou esse caralho!'):g.P[w].n+' ganhou esse caralho!'),2600)}
+ const step=()=>{if(!G||G.ph!=='over')return;if(Date.now()<bannerUntil+200||pawnsMoving()){partyT=setTimeout(step,250);return}celebrate(G)};clearTimeout(partyT);partyT=setTimeout(step,400)}
+function celebrate(g){
+ const my=DEMO?0:LOCAL?-9:g.P.findIndex(p=>p.id===myPid),w=g.P.findIndex(p=>p.id===g.win);if(w<0)return;const me=w===my&&my>=0,P=g.P[w];
+ const el=$('#party');el.querySelector('.pav').innerHTML=tokSvg(P.a,170);
+ el.querySelector('.pt').textContent=me?'PARABÉNS!':String(P.n).toUpperCase()+' GANHOU!';
+ el.querySelector('.pn').textContent=me?'Você ganhou o jogo!':(LOCAL&&!DEMO?'Parabéns, '+P.n+'! Uhul!':'Uhul! Que partida!');
+ el.classList.remove('out');el.classList.add('on');sfx('win');setTimeout(()=>sfx('bonus'),900);setTimeout(()=>sfx('win'),1700);
+ confetti(el.querySelector('canvas'));clearTimeout(el._t);el._t=setTimeout(closeParty,7000)}
+function closeParty(){const el=$('#party');if(!el.classList.contains('on'))return;el.classList.add('out');setTimeout(()=>{el.classList.remove('on','out');cancelAnimationFrame(partyRaf)},450)}
+$('#party').addEventListener('click',closeParty);
+function confetti(cv){
+ const W=cv.width=innerWidth*(devicePixelRatio||1),H=cv.height=innerHeight*(devicePixelRatio||1),ctx=cv.getContext('2d'),k=devicePixelRatio||1;
+ const C=['#ff8a2a','#4dd6e3','#ffd23f','#ff7aa2','#7ddc6a','#3d9bff','#ffffff'],ps=[];
+ const add=(x,y,vx,vy)=>ps.push({x,y,vx,vy,r:Math.random()*6.3,vr:(Math.random()-.5)*.4,s:(5+Math.random()*7)*k,c:C[Math.floor(Math.random()*C.length)],sh:Math.random()<.3?1:0,t:0});
+ for(let i=0;i<110;i++){add(0,H*.85,(6+Math.random()*12)*k,-(14+Math.random()*16)*k);add(W,H*.85,-(6+Math.random()*12)*k,-(14+Math.random()*16)*k)}
+ let t0=performance.now(),rain=0;cancelAnimationFrame(partyRaf);
+ const f=now=>{const el=now-t0;ctx.clearRect(0,0,W,H);if(el<4200&&rain++%2===0)for(let i=0;i<3;i++)add(Math.random()*W,-20*k,(Math.random()-.5)*3*k,(2+Math.random()*3)*k);
+  for(const p of ps){p.vy+=.35*k;p.vx*=.985;p.vy=Math.min(p.vy,7*k);p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;if(p.sh){ctx.beginPath();ctx.arc(0,0,p.s*.45,0,7);ctx.fill()}else ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2*(.4+Math.abs(Math.sin(p.r*2))*.6));ctx.restore()}
+  for(let i=ps.length-1;i>=0;i--)if(ps[i].y>H+40*k)ps.splice(i,1);
+  if(el<7000&&(ps.length||el<4200))partyRaf=requestAnimationFrame(f)};
+ if(!RM)partyRaf=requestAnimationFrame(f)}
 /* ---------- eventos ---------- */
 $('#bCreate').onclick=()=>{if(roomApi)openProf('create')};
 $('#bJoin').onclick=()=>{const c=$('#iCode').value.trim().toLowerCase().replace(/[^a-z]/g,'');if(c.length!==4){$('#iCode').focus();return}CODE=c;openProf('join')};
