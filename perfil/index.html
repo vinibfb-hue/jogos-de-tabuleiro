@@ -543,11 +543,13 @@ let bannerUntil=0,alertT=0;
 function alertFor(g){
  if(g.ph!=='play'||!g.r||!['pick','guess','target','judge'].includes(g.r.s)){$('#act').classList.remove('need');clearTimeout(alertT);return}
  const a=actorIdx(g),my=DEMO?0:LOCAL?a:g.P.findIndex(p=>p.id===myPid),mine=a===my&&a>=0;
- const wait=Math.max(0,bannerUntil-Date.now());if(!mine){$('#act').classList.remove('need');clearTimeout(alertT)}
- const k=g.tk+':'+a;if(!mine||k===alertK){if(mine&&!wait)$('#act').classList.toggle('need',!busy);return}alertK=k;clearTimeout(alertT);
- if(wait){$('#act').classList.remove('need');alertT=setTimeout(()=>{if(G&&G.tk===g.tk)showAlert(g,a)},wait+350);return}
+ const wait=Math.max(0,bannerUntil-Date.now())||(pawnsMoving()?1:0);if(!mine){$('#act').classList.remove('need');clearTimeout(alertT)}
+ const k=g.tk+':'+a;if(!mine||k===alertK){if(mine&&!wait&&!alertT)$('#act').classList.toggle('need',!busy);return}alertK=k;clearTimeout(alertT);alertT=0;
+ if(wait){$('#act').classList.remove('need');const tk=g.tk;const step=()=>{if(!G||G.tk!==tk){alertT=0;return}const w=bannerUntil-Date.now();if(w>0){alertT=setTimeout(step,w+300);return}if(pawnsMoving()){alertT=setTimeout(step,200);return}alertT=setTimeout(()=>{alertT=0;if(G&&G.tk===tk)showAlert(G,a)},350)};step();return}
  showAlert(g,a)}
-function showAlert(g,a){$('#act').classList.toggle('need',!busy);
+function pawnsMoving(){for(const id in PA){const x=PA[id];if(x.hop||x.cur!==x.tgt)return true}return false}
+let shownK='';
+function showAlert(g,a){const sk=g.tk+':'+a;if(sk===shownK)return;shownK=sk;$('#act').classList.toggle('need',!busy);
  const sub={pick:'Escolha um número',guess:g.r.bonus?'Chute ou peça outra dica':'Chute ou passe',target:'Escolha quem anda',judge:'Confira o chute'}[g.r.s];
  const al=$('#alert');al.querySelector('b').textContent=LOCAL&&!DEMO?'VEZ DE '+String(g.P[a].n).toUpperCase():(g.r.s==='judge'?'MEDIADOR!':'SUA VEZ!');al.querySelector('span').textContent=sub;
  al.classList.remove('on');void al.offsetWidth;al.classList.add('on');try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}}
