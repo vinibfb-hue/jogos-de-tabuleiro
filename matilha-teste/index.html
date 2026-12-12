@@ -348,7 +348,7 @@ AV.forEach((_,i)=>{AVI[i]=mkImg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox
 const CATFACE='<svg viewBox="-21 -26 42 48" aria-hidden="true"><path d="M-12-4L-15-24L-2-12Z" fill="#3a3a44" stroke="#000"/><path d="M12-4L15-24L2-12Z" fill="#3a3a44" stroke="#000"/><path d="M-11-8L-13-20L-5-12Z" fill="#ff9ab0"/><path d="M11-8L13-20L5-12Z" fill="#ff9ab0"/><ellipse cy="1" rx="14" ry="12.5" fill="#3a3a44" stroke="#000" stroke-width="1.2"/><ellipse cx="-5" cy="-1" rx="3" ry="3.6" fill="#ffd23f"/><ellipse cx="5" cy="-1" rx="3" ry="3.6" fill="#ffd23f"/><ellipse cx="-5" cy="-1" rx="1" ry="3" fill="#111"/><ellipse cx="5" cy="-1" rx="1" ry="3" fill="#111"/><path d="M-1.6 4H1.6L0 6Z" fill="#ff9ab0"/><path d="M0 6Q-2 9-4 8M0 6Q2 9 4 8" stroke="#111" stroke-width=".9" fill="none"/><path d="M-6 5L-19 2M-6 7L-19 9M6 5L19 2M6 7L19 9" stroke="#eee" stroke-width=".8"/></svg>';
 
 /* ---------- a casa ---------- */
-const WW=1800,WH=1300,PR=16,SPEED=215,VIS=270,VISC=330,KR=95,RR=130,UR=75,ER=115,VR=65,KCD=15000,FIRSTCD=12000,MEET=70000,RES=8000,EMGW=8000;
+const WW=1800,WH=1300,PR=16,SPEED=215,VIS=270,VISC=330,KR=95,RR=130,UR=75,ER=115,VR=65,KCD=15000,FIRSTCD=7000,MEET=70000,RES=8000,EMGW=8000;
 const ROOMS=[
  {n:'Cozinha',x:150,y:150,w:400,h:300,f:'kit'},{n:'Lavanderia',x:750,y:100,w:300,h:230,f:'lav'},{n:'Quarto',x:1250,y:150,w:400,h:300,f:'bed'},
  {n:'Sala',x:700,y:500,w:400,h:300,f:'sala'},
@@ -418,7 +418,7 @@ function startGame(g){
 function newRound(g){
  const now=Date.now();g.ph='play';g.rk=(g.rk||0)+1;g.rs=now;g.bodies=[];g.sp={};g.mt=null;
  const n=g.P.length;g.P.forEach((p,i)=>{const a=i/n*Math.PI*2-Math.PI/2;g.sp[p.id]=[Math.round(BELL.x+Math.cos(a)*120),Math.round(BELL.y+Math.sin(a)*95)];POS[p.id]=Object.assign(POS[p.id]||{},{x:g.sp[p.id][0],y:g.sp[p.id][1]})});
- g.kc={};g.P.forEach(p=>{if(p.cat)g.kc[p.id]=now+(g.rk===1?FIRSTCD:FIRSTCD+3000)});
+ g.kc={};g.P.forEach(p=>{if(p.cat)g.kc[p.id]=now+(g.rk===1?FIRSTCD:KCD)});
  g.dr={o:0,lk:0,cd:now+15000};
 }
 function taskStat(g){let t=0,d=0;g.P.forEach(p=>{if(!p.cat&&!p.gone){t+=p.tk.length;d+=p.td.length}});return{t,d}}
