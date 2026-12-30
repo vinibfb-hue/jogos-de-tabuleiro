@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <title>Matilha Barra Bonita</title>
-<script>(function(){var V='30.12.0814';if(!/github\.io$/.test(location.hostname)&&!/teste-versao/.test(location.search))return;var k='matilha.v';
+<script>(function(){var V='30.12.0827';if(!/github\.io$/.test(location.hostname)&&!/teste-versao/.test(location.search))return;var k='matilha.v';
 fetch('versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():V}).then(function(n){n=n.trim();if(!n||n===V||n.length>20)return;var j='';try{j=sessionStorage.getItem(k)||''}catch(e){return}if(j===n)return;if(document.querySelector('#game.on,#lobby.on'))return;try{sessionStorage.setItem(k,n)}catch(e){return}
 var u=location.pathname+'?v='+encodeURIComponent(n)+location.hash;fetch(location.pathname,{cache:'reload'}).catch(function(){}).then(function(){location.replace(u)})}).catch(function(){})})();</script>
+<script>document.documentElement.classList.add('carrega')</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js" crossorigin>
 <meta name="claude:search" content="Matilha Barra Bonita: jogo online de dedução social em 3D para jogar com amigos pelo celular. Os cachorros andam pela casa e pelo quintal fazendo tarefas, mas um deles é um gato disfarçado que pega os outros escondido. Quem acha alguém desmaiado denuncia, todos discutem e votam em quem vai pro canil. Movimento com o dedo, sala online com código, modo ao vivo, demo com bots.">
 <meta name="theme-color" content="#14123a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -341,6 +343,11 @@ dialog{background:linear-gradient(#38337a,#211d4e)}
 .mgp.fim{text-align:center;overflow:hidden}.mgp.fim h4{color:#2f8a4a;font-size:40px;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}.fim .big{position:relative;display:grid;place-items:center;height:150px}.fim .big>svg{animation:pop .4s cubic-bezier(.3,1.7,.5,1)}.fim .big i{position:absolute;left:50%;top:50%;width:10px;height:7px;border-radius:2px}
 .fim .big b{position:absolute;left:calc(50% + 18px);bottom:14px;width:46px;height:46px;border-radius:50%;background:#3fb862;border:4px solid #fff;animation:pop .4s .15s cubic-bezier(.3,1.7,.5,1) backwards}.fim .big b path{fill:none;stroke:#fff;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:risca .35s .3s both}@keyframes risca{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 #ver{position:absolute;left:12px;top:max(8px,env(safe-area-inset-top));z-index:3;font:600 11px Barlow,sans-serif;color:#cfd3ff;opacity:.7;pointer-events:none}
+
+.g3 #cv{opacity:0}
+.cg{display:none;position:absolute;left:0;right:0;top:38%;z-index:2;justify-items:center;gap:14px;font:800 20px 'Barlow Condensed',sans-serif;letter-spacing:.4px;color:#e6e2ff;pointer-events:none}.carrega .cg{display:grid}#game .cg{top:42%}
+.cg i{width:46px;height:46px;border-radius:50%;border:5px solid rgba(255,255,255,.22);border-top-color:#ffd23f;animation:roda .8s linear infinite}@keyframes roda{to{transform:rotate(1turn)}}
+.carrega #ver::after{content:' · carregando'}.nogl #ver::after{content:' · sem 3D'}
 @media(min-width:700px){.avs{grid-template-columns:repeat(9,minmax(0,1fr))}.plist{grid-template-columns:1fr 1fr 1fr}}
 @media(min-width:900px){
  #home .wrap,#prof .wrap,#lobby .wrap,#lset .wrap{max-width:none;flex-direction:row;align-items:center;gap:24px;padding:24px 5vw}
@@ -353,7 +360,7 @@ dialog{background:linear-gradient(#38337a,#211d4e)}
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
 
-<section id="home" class="on"><small id="ver">versão 30.12.0814</small>
+<section id="home" class="on"><small id="ver">versão 30.12.0827</small><div class="cg" aria-live="polite"><i></i>Preparando a casa em 3D</div>
  <div class="wrap">
   <div class="hero"><h1 class="logo">MATILHA<span>TEM UM GATO ENTRE NÓS</span></h1></div>
   <div class="sp"></div>
@@ -400,7 +407,7 @@ dialog{background:linear-gradient(#38337a,#211d4e)}
 </section>
 
 <section id="game">
- <canvas id="cv"></canvas><div id="tags" aria-hidden="true"></div>
+ <canvas id="cv"></canvas><div id="tags" aria-hidden="true"></div><div class="cg" aria-live="polite"><i></i>Preparando a casa em 3D</div>
  <div id="hud"><div class="tbar"><b id="tbt">TAREFAS DA MATILHA</b><i><u id="tfill"></u></i></div><div class="hb"><button class="ib" id="mapB" aria-label="Mapa">Mapa</button><button class="ib snd" id="snd" aria-label="Som"></button><button class="ib" id="gHow" aria-label="Regras">?</button><button class="ib" id="gExit" aria-label="Sair">✕</button></div></div>
  <div id="tlist" role="button" aria-label="Lista de tarefas"></div>
  <div id="acts">
@@ -1602,8 +1609,11 @@ function depois(E){
   const s=G&&G.dr?Math.ceil((G.dr.lk-hostNow())/1000):0;if(s>0){vivo['#']=1;let o=TG['#'];if(!o){o=TG['#']={el:document.createElement('div')};o.el.className='lk';$('#tags').append(o.el)}if(o.k!==s){o.k=s;o.el.textContent=s}const t=W3.tela(DOOR.cx,DOOR.cy,2.1);o.el.style.transform=`translate(${t[0].toFixed(1)}px,${t[1].toFixed(1)}px) translate(-50%,-100%)`}}
  for(const id in TG)if(!vivo[id]){TG[id].el.remove();delete TG[id]}
 }
-const no3=()=>{document.documentElement.classList.add('nogl');if(!mapOk){mapOk=true;buildMap()}};
+/* enquanto o 3D não fica pronto, o jogo espera: nada do desenho reserva por cima */
+const RAIZ=document.documentElement;let liberou=null;const PRONTO=new Promise(r=>{liberou=r}),carregou=()=>{RAIZ.classList.remove('carrega');liberou()},carregando=()=>RAIZ.classList.contains('carrega');
+const no3=()=>{carregou();RAIZ.classList.add('nogl');if(!mapOk){mapOk=true;buildMap()}};
 async function ligar3D(){
+ setTimeout(()=>{if(carregando())carregou()},25000);
  try{
   if(!window.WebGL2RenderingContext)return no3();
   let T=null;for(const u of['https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js','https://unpkg.com/three@0.180.0/build/three.module.min.js']){try{T=await import(u);break}catch(e){}}
@@ -1617,9 +1627,11 @@ async function ligar3D(){
   W3=w;regT=0;document.documentElement.classList.add('g3');BLOCKS.push(...BLOCKS3);BCIRC.push(...BCIRC3);
   if(scr==='prof')avGrid($('#pAvs'),me.a);$('#lMe').dataset.k='';meetK='';overK='';render();
   try{await Promise.race([W3.compile(),new Promise(r=>setTimeout(r,1500))])}catch(e){}
-  W3.start();
+  W3.start();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);RAIZ.classList.remove('nogl');carregou();
  }catch(e){console.warn('3D indisponível',e);W3=null;PICS=null;document.documentElement.classList.remove('g3');no3()}
 }
+
+let esperaDemo=false;async function pedeDemo(){if(!carregando())return startDemo();if(esperaDemo)return;esperaDemo=true;const b=$('#bDemo').querySelector('span'),o=b&&b.textContent;if(b)b.textContent='Só um instante, preparando a casa...';await PRONTO;if(b)b.textContent=o;esperaDemo=false;if(scr==='home')startDemo()}
 
 /* ---------- loop do jogo ---------- */
 const cv=$('#cv'),ctx=cv.getContext('2d');let CW=0,CH=0,DPR=1,S=1,DP={},lt=0,joy=null,keys={},mg=null,frozenUntil=0,hintT=0;
@@ -1653,7 +1665,7 @@ const doorShut=g=>!!(g&&g.dr&&!g.dr.o);
 const behindDoor=(g,x,y)=>doorShut(g)&&inPor(me.x,me.y)!==inPor(x,y);
 function visR(p){return !p||!p.al?9999:p.cat?VISC:VIS}
 function draw(now){
- if(W3)return;if(!mapOk){mapOk=true;buildMap()}
+ if(W3||carregando())return;if(!mapOk){mapOk=true;buildMap()}
  const g=G,p=myP();ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#0a0d1e';ctx.fillRect(0,0,cv.width,cv.height);if(!g||!p)return;
  const sc=S*DPR,cx=me.x-CW/2/S,cy=me.y-CH/2/S;ctx.setTransform(sc,0,0,sc,-cx*sc,-cy*sc);
  {const sx=Math.max(0,Math.floor(cx)),sy=Math.max(0,Math.floor(cy)),sw=Math.min(WW-sx,Math.ceil(CW/S)+2),sh=Math.min(WH-sy,Math.ceil(CH/S)+2);if(sw>0&&sh>0)ctx.drawImage(MAP,sx,sy,sw,sh,sx,sy,sw,sh)}drawStations(ctx,now);drawDoor(ctx,g,now);
@@ -2039,7 +2051,7 @@ function botsMeet(){
 }
 function botAnswer(text){const g=G;if(!g)return;const bots=g.P.filter(p=>p.id!=='l0'&&p.al);if(!bots.length)return;const b=bots[Math.floor(Math.random()*bots.length)];const nm2=g.P.filter(p=>p.al).find(p=>new RegExp('\\b'+p.n.replace(/ \(bot\)/,'').toLowerCase()+'\\b').test(text.toLowerCase()));
  setTimeout(()=>{if(!G||G.ph!=='meet')return;addMsg(G.P.indexOf(b),nm2&&nm2.id!==b.id?(nm2.id===b.id?'Eu? Nada a ver!':`Hmm, ${nm2.n.replace(' (bot)','')}… pode ser.`):['Concordo!','Sei não…','Tem certeza?','Faz sentido.'][Math.floor(Math.random()*4)]);sfx('chat')},1400)}
-$('#bDemo').onclick=()=>{startDemo()};
+$('#bDemo').onclick=()=>{pedeDemo()};
 
 /* início */
 if(new URLSearchParams(location.search).has('debug'))window.__mt={get G(){return G},POS,me,myId,MAP};
