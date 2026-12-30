@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Perfil Barra Bonita</title>
+<script>(function(){var V='30.12.0909';if(!/github\.io$/.test(location.hostname)&&!/teste-versao/.test(location.search))return;var k='perfil.v';
+fetch('versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():V}).then(function(n){n=n.trim();if(!n||n===V||n.length>20)return;var j='';try{j=sessionStorage.getItem(k)||''}catch(e){return}if(j===n)return;if(document.querySelector('#game.on,#lobby.on'))return;try{sessionStorage.setItem(k,n)}catch(e){return}
+var u=location.pathname+'?v='+encodeURIComponent(n)+location.hash;fetch(location.pathname,{cache:'reload'}).catch(function(){}).then(function(){location.replace(u)})}).catch(function(){})})();</script>
 <meta name="claude:search" content="Perfil Barra Bonita: jogo de tabuleiro online em 3D inspirado no Perfil, para jogar com amigos pelo celular. Uma ilha com praia, vila, rio e serra, e nove cachorros como peões. Cada rodada um mediador vê a resposta e os outros pedem dicas de 1 a 20 para adivinhar uma pessoa, lugar, coisa ou ano. Quem acerta com menos dicas anda mais casas. Também chamado de jogo de adivinhação, quiz de dicas, party game.">
 <meta name="theme-color" content="#5fb4ea">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -392,12 +395,33 @@ input.txt{background:rgba(4,20,14,.55);border-color:#4d8064}
 }
 @media(max-height:700px){.logo{font-size:clamp(64px,20vw,90px)}.sp,#lobby .sp,#lset .sp{min-height:125px}#prof .sp{min-height:170px}#home .btn span{display:none}.duo .btn{align-items:center!important}}
 @media(prefers-reduced-motion:reduce){.clue.nw,.clue.nw i{animation:none}}
+/* chat de voz */
+.vzb{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 13px;border-radius:24px;border:2px solid #4d8064;background:linear-gradient(#356549,#29513b);color:#eafff2;font:800 18px 'Barlow Condensed',sans-serif;cursor:pointer;box-shadow:0 4px 10px rgba(6,30,40,.35);touch-action:manipulation}
+.vzb b:empty{display:none}
+.vzb.e-on{background:linear-gradient(#5fd07a,#238a48);border-color:#c9ffd6;color:#fff}.vzb.e-mudo{background:linear-gradient(#ff6a5a,#c5342a);border-color:#ffd0c8;color:#fff}.vzb.e-ouve{background:linear-gradient(#ffc56b,#f08a2a);border-color:#fff0cf;color:#2b1a0e}.vzb.e-pede{opacity:.7}
+.vzb.fala{box-shadow:0 0 0 4px rgba(140,255,170,.65),0 4px 10px rgba(6,30,40,.35)}
+.vzb.chama{animation:vzc 1.6s ease-in-out infinite}@keyframes vzc{50%{box-shadow:0 0 0 7px rgba(126,234,242,.45)}}
+.vzx{min-height:44px;padding:0 13px;border-radius:22px;border:2px solid #4d8064;background:rgba(20,44,32,.92);color:#dff3e6;font:700 14px Barlow,sans-serif;cursor:pointer}
+.vzb[hidden],.vzx[hidden],#vzg[hidden],#lVz[hidden]{display:none}
+.pl{padding:6px 5px 3px;margin:-6px -5px -3px}
+#vzg{position:absolute;left:0;bottom:4px;z-index:4;display:flex;gap:6px;align-items:center}.g3 .feast #vzg{opacity:0;pointer-events:none}.g3 .todo #vzg{position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom))}
+#lVz{margin:2px 0 8px}#lVzT:empty{display:none}#lobby .sp{min-height:125px}.vzl{display:flex;gap:8px}.vzl .vzb{flex:1}#lVzT{margin:6px 4px 0;font-size:13px;line-height:1.3;color:var(--mut);font-weight:600}
+.chip,.plist li{position:relative}
+[data-vz=on]::after,[data-vz=mudo]::after,[data-vz=liga]::after,[data-vz=falha]::after{content:'';position:absolute;width:17px;height:17px;right:-3px;top:-4px;border-radius:50%;border:2px solid #fff;background:#2fa052 center/11px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3a3.6 3.6 0 0 1 3.6 3.6v5a3.6 3.6 0 0 1-7.2 0v-5A3.6 3.6 0 0 1 12 3z' fill='%23fff'/%3E%3Cpath d='M5.6 11.2a6.4 6.4 0 0 0 12.8 0M12 17.6V22' stroke='%23fff' stroke-width='2.6' fill='none'/%3E%3C/svg%3E")}
+[data-vz=mudo]::after{background-color:#c5342a}[data-vz=liga]::after{background-color:#d99a1a;opacity:.8}[data-vz=falha]::after{background-color:#6b6b72}
+.plist li[data-vz]::after{right:4px;top:3px}
+.chip.fala,.plist li.fala{box-shadow:0 0 0 3px #7dff9a,0 0 14px rgba(125,255,154,.7)}
+#tags .tn.fala{background:#1f8a45;box-shadow:0 0 0 2px #a8ffbd}
+@media(prefers-reduced-motion:reduce){.vzb.chama{animation:none}}
+#vzg .vzx{min-width:40px;min-height:40px;padding:0;font-size:16px}#vzg .vzb{padding:0 12px}
+@media(max-width:400px){.g3 .cams .cam{padding:0 11px;font-size:14px}.g3 .todo .cams .cam{padding:0 26px;font-size:18px}}
+#ver{position:absolute;left:12px;top:max(6px,env(safe-area-inset-top));z-index:3;font:600 11px Barlow,sans-serif;color:#0b3a55;opacity:.75;pointer-events:none}
 </style>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
 
-<section id="home" class="on">
+<section id="home" class="on"><small id="ver">versão 30.12.0909</small>
  <div class="wrap">
   <div class="hero">
    <h1 class="logo">Perfil<span>Barra Bonita</span></h1>
@@ -444,6 +468,7 @@ input.txt{background:rgba(4,20,14,.55);border-color:#4d8064}
    <div class="lh"><div><small>Código da sala</small><div class="code" id="lCode">----</div></div><button class="btn cy sm" id="lInv">Copiar convite</button></div>
    <p class="note" id="lInvMsg">De 2 a 8 jogadores. Dá para entrar no meio da partida.</p>
    <ul class="plist" id="lP"></ul>
+   <div id="lVz" hidden><div class="vzl"><button class="vzb" id="lVzB"></button><button class="vzx" hidden>Sair da voz</button></div><p id="lVzT"></p></div>
    <div id="lMe"></div>
    <div id="lHost"></div>
    <p class="note" id="lMsg"></p>
@@ -475,7 +500,7 @@ input.txt{background:rgba(4,20,14,.55);border-color:#4d8064}
 <section id="game"><div id="party" role="dialog" aria-live="assertive"><canvas></canvas><div class="pc"><div class="pav"></div><b class="pt"></b><span class="pn"></span><span class="px">Toque para fechar</span></div></div><div id="guess" aria-live="polite"><div class="gav"></div><div class="gn"></div><div class="gq"><div><small></small><b></b></div></div><div class="gv"></div></div><div id="alert" aria-live="assertive"><b></b><span></span></div>
  <div class="gw">
   <div class="hud"><div id="hudc"></div><button class="ib mic" id="mic" hidden aria-label="Chat da mesa"></button><button class="ib snd" id="snd" aria-label="Som"></button><button class="ib" id="gHow" aria-label="Regras">?</button><button class="ib" id="gExit" aria-label="Sair">✕</button></div>
-  <div class="bw" id="bw"><svg id="board" role="img" aria-label="Tabuleiro. Arraste para mover, toque num peão ou numa casa."></svg><div id="banner"><div><b></b><span></span></div></div><div id="btoast" role="status"></div><div id="tags" aria-hidden="true"></div><div id="says" aria-live="polite"></div><form id="sayf" hidden><input name="x" maxlength="160" placeholder="Escreva para a mesa" autocomplete="off" aria-label="Mensagem para a mesa"><button style="background:#ff8a2a">Enviar</button><button type="button" id="sayx" style="background:#444;color:#fff">✕</button></form><div class="cams"><button class="cam" id="pkB">Esconder cartela</button><button class="ib cam" id="camB">Ver tudo</button></div></div>
+  <div class="bw" id="bw"><svg id="board" role="img" aria-label="Tabuleiro. Arraste para mover, toque num peão ou numa casa."></svg><div id="banner"><div><b></b><span></span></div></div><div id="btoast" role="status"></div><div id="tags" aria-hidden="true"></div><div id="vzg" hidden><button class="vzb"></button><button class="vzx" hidden aria-label="Sair do chat de voz">✕</button></div><div id="says" aria-live="polite"></div><form id="sayf" hidden><input name="x" maxlength="160" placeholder="Escreva para a mesa" autocomplete="off" aria-label="Mensagem para a mesa"><button style="background:#ff8a2a">Enviar</button><button type="button" id="sayx" style="background:#444;color:#fff">✕</button></form><div class="cams"><button class="cam" id="pkB">Esconder cartela</button><button class="ib cam" id="camB">Ver tudo</button></div></div>
   <div class="pl" id="pl"></div>
   <div class="actw"><div class="tmr" id="tmr"><i><b></b></i><span></span></div><div class="act" id="act"></div></div>
  </div>
@@ -495,6 +520,7 @@ input.txt{background:rgba(4,20,14,.55);border-color:#4d8064}
    <li>Caiu numa casa <b>?</b> depois de acertar: cartela bônus! Até 5 dicas e um palpite, valendo 10, 8, 6, 4 ou 2 casas.</li>
    <li>Palpite igual à resposta entra na hora. Se for parecido, o mediador confere.</li>
    <li>Vence quem chegar primeiro ao fim do tabuleiro.</li>
+   <li>Jogando longe? Toque no <b>microfone</b> para entrar no chat de voz da mesa. Cada um entra pelo próprio celular.</li>
   </ol>
   <button class="btn pri sm" id="howOk">Bora</button>
  </div>
@@ -1144,20 +1170,21 @@ const LINK=location.origin+location.pathname;const MQ_NS='perfilbb/v1';
 function mqttRoomApi(){
  const qs=new URLSearchParams(location.search),BROKERS=qs.get('broker')?[qs.get('broker')]:['wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
  return {join:name=>new Promise((res,rej)=>{
-  let bi=0,client=null,mine={},others=new Map(),subs=[],pt=0,done=false;const base=`${MQ_NS}/${name}/p/`,me=base+myPid;
+  let bi=0,client=null,mine={},others=new Map(),subs=[],pt=0,done=false;const base=`${MQ_NS}/${name}/p/`,me=base+myPid,vb=`${MQ_NS}/${name}/v/`;
   const peers=()=>[{peer:'me',isMe:true,sameTab:true,kind:'viewer',by:null,guest:false,presence:mine}].concat([...others].map(([k,v])=>({peer:k,isMe:false,sameTab:false,kind:'viewer',by:null,guest:false,presence:v})));
   const fire=()=>{const p=peers();subs.forEach(f=>{try{f({peers:p,joined:[],left:[],updated:[]})}catch(e){}})};
   const publish=()=>{if(client&&client.connected)client.publish(me,JSON.stringify(mine),{retain:true,qos:1})};
   const api={name,presence:async patch=>{Object.assign(mine,patch);for(const k in mine)if(mine[k]===null)delete mine[k];clearTimeout(pt);pt=setTimeout(publish,50);fire()},
    peers,onPeers:f=>{subs.push(f);setTimeout(()=>f({peers:peers(),joined:[],left:[],updated:[]}),0);return()=>{}},
+   sinal:{ouve:null,envia:(id,x)=>{if(client&&client.connected&&/^p[a-z0-9]{6,}$/.test(id))client.publish(vb+id,x,{qos:1})}},
    on:()=>()=>{},emit:async()=>{},connected:()=>!!(client&&client.connected),onConnection:f=>{setTimeout(()=>f(api.connected()));return()=>{}},
    leave:async()=>{try{client.publish(me,'',{retain:true,qos:1},()=>client.end(true))}catch(e){}}};
   const go=()=>{
    if(bi>=BROKERS.length){if(!done)rej({code:'upstream_error'});return}
    client=window.mqtt.connect(BROKERS[bi],{clientId:'pg_'+myPid+'_'+Math.random().toString(36).slice(2,6),clean:true,keepalive:20,connectTimeout:6000,reconnectPeriod:2500,will:{topic:me,payload:'',retain:true,qos:1}});
    const to=setTimeout(()=>{if(!done){client.end(true);bi++;go()}},7000);
-   client.on('connect',()=>{clearTimeout(to);client.subscribe(base+'+',{qos:1});publish();if(!done){done=true;res(api)}});
-   client.on('message',(t,m)=>{const id=t.slice(base.length);if(id===myPid)return;const s=m.toString();if(!s){others.delete(id)}else{try{const v=JSON.parse(s);if(v&&typeof v==='object')others.set(id,v)}catch(e){}}fire()});
+   client.on('connect',()=>{clearTimeout(to);client.subscribe([base+'+',vb+myPid],{qos:1});publish();if(!done){done=true;res(api)}});
+   client.on('message',(t,m)=>{if(t===vb+myPid){if(api.sinal.ouve)api.sinal.ouve(m.toString());return}const id=t.slice(base.length);if(id===myPid)return;const s=m.toString();if(!s){others.delete(id)}else{try{const v=JSON.parse(s);if(v&&typeof v==='object')others.set(id,v)}catch(e){}}fire()});
   };
   go();
  })};
@@ -1480,7 +1507,7 @@ const amHost=()=>!LOCAL&&G&&G.host===myPid;
 let joinT=0,wasIn=false;
 
 /* ---------- rede ---------- */
-function pub(){if(!nroom)return;const p={pid:myPid,q,g:amHost()?G:null,say:mySay};nroom.presence(p).catch(()=>{})}
+function pub(){if(!nroom)return;const p={pid:myPid,q,g:amHost()?G:null,say:mySay,vz:VC.pres()};nroom.presence(p).catch(()=>{})}
 function sync(){
  if(!nroom)return;
  const ps=nroom.peers();online=new Set([myPid]);let best=null;hearSays(ps);
@@ -1559,7 +1586,7 @@ async function goOnline(code,create){
  render()
 }
 let SHORT={};function shortLink(code){if(!LINK||!code||SHORT[code])return;const url=LINK+'#'+code,base='gamenight_perfil_'+code;let n=0;const tryOne=alias=>{const cb='gnCb'+Date.now()+(n++),sc=document.createElement('script');let t=setTimeout(()=>fin(null),6000);function fin(r){clearTimeout(t);try{delete window[cb]}catch(e){window[cb]=undefined}sc.remove();if(r&&r.shorturl){SHORT[code]=r.shorturl;return}if(r&&r.errorcode===2&&n<3)tryOne(n===1?base+'_'+Math.random().toString(36).slice(2,4):'')}window[cb]=fin;sc.onerror=()=>fin(null);sc.src='https://is.gd/create.php?format=json&callback='+cb+'&url='+encodeURIComponent(url)+(alias?'&shorturl='+alias:'');document.head.appendChild(sc)};tryOne(base)}
-function leaveRoom(){if(nroom){nroom.leave().catch(()=>{});nroom=null}G=null;LOCAL=false;CODE='';joinAt=0;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){try{location.hash=''}catch(_){}}show('home')}
+function leaveRoom(){VC.sai();if(nroom){nroom.leave().catch(()=>{});nroom=null}G=null;LOCAL=false;CODE='';joinAt=0;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){try{location.hash=''}catch(_){}}show('home')}
 
 const roomP=Promise.resolve(window.mqtt?mqttRoomApi():null);
 roomP.then(r=>{roomApi=r||null;roomState=r?'ok':'none';updNet()});
@@ -1613,9 +1640,9 @@ function after(){
  if(scr!=='game'||!G)return;const bw=$('#bw').getBoundingClientRect(),g=G,act=g.ph==='play'?actorIdx(g):-1,now=performance.now(),cine=$('#guess').classList.contains('on')||$('#game').classList.contains('feast');
  for(const id in TG)if(!g.P.some(p=>p.id===id)){TG[id].n.remove();TG[id].b.remove();delete TG[id]}
  g.P.forEach((p,i)=>{let o=TG[p.id];if(!o){o=TG[p.id]={n:document.createElement('div'),b:document.createElement('div'),tn:'',tb:''};o.n.className='tn';o.b.className='tb';$('#tags').append(o.n,o.b)}
-  const l=W3.left(p.id);if(!l)return;const rem=l[1]-l[0],mv=rem!==0||l[2],tn=cine?'':o.until>now?p.n+' · casa '+p.p:i===act&&!mv&&g.ph==='play'?p.n:'',tb=cine||!mv?'':((rem>0||(l[2]&&l[2].to>l[2].from)?'+':'−')+Math.max(1,Math.abs(rem)));
+  const l=W3.left(p.id);if(!l)return;const rem=l[1]-l[0],mv=rem!==0||l[2],tn=cine?'':o.until>now?p.n+' · casa '+p.p:(i===act&&!mv&&g.ph==='play')||VC.fala(p.id)?p.n:'',tb=cine||!mv?'':((rem>0||(l[2]&&l[2].to>l[2].from)?'+':'−')+Math.max(1,Math.abs(rem)));
   if(o.tn!==tn){o.tn=tn;o.n.textContent=tn;o.n.style.display=tn?'':'none'}if(o.tb!==tb){o.tb=tb;o.b.textContent=tb;o.b.style.display=tb?'':'none'}
-  if(tn){const s=W3.screen(p.id,-.55);if(s)o.n.style.transform=`translate(${(s[0]-bw.left).toFixed(1)}px,${(s[1]-bw.top).toFixed(1)}px) translate(-50%,0)`}
+  o.n.classList.toggle('fala',!!tn&&VC.fala(p.id));if(tn){const s=W3.screen(p.id,-.55);if(s)o.n.style.transform=`translate(${(s[0]-bw.left).toFixed(1)}px,${(s[1]-bw.top).toFixed(1)}px) translate(-50%,0)`}
   if(tb){const s=W3.screen(p.id,4.1);if(s)o.b.style.transform=`translate(${(s[0]-bw.left).toFixed(1)}px,${(s[1]-bw.top).toFixed(1)}px) translate(-50%,-100%)`}});
  const el=$('#guess');if(el.classList.contains('on')&&gsWho){const a=(g.P.find(p=>p.id===gsWho)||{}).a,s=W3.screen(gsWho,a===8||a===1?4.15:3.6),f=W3.screen(gsWho,-.15);if(s){const q=el.querySelector('.gq'),v=el.querySelector('.gv'),W=innerWidth,w=q.offsetWidth,h=q.offsetHeight,L=Math.max(8,Math.min(W-w-8,s[0]-w/2)),T=Math.max(bw.top+2,s[1]-h-14);q.style.transform=`translate(${L.toFixed(1)}px,${T.toFixed(1)}px)`;q.style.setProperty('--tx',Math.max(26,Math.min(w-26,s[0]-L)).toFixed(0)+'px');const med=el.classList.contains('med'),vt=med?Math.min(f[1]-26,bw.bottom-v.offsetHeight-2):Math.min(f[1]+8,innerHeight-v.offsetHeight-16);v.style.transform=`translateY(${vt.toFixed(1)}px)`}}
 }
@@ -1902,6 +1929,72 @@ function hearSays(ps){
 $('#mic').onclick=()=>{const f=$('#sayf');if(!f.hidden){f.hidden=true;return}f.hidden=false;f.x.value='';f.x.focus()};
 $('#sayf').addEventListener('submit',e=>{e.preventDefault();const f=e.target;sayOut(f.x.value);f.x.value='';f.hidden=true});
 $('#sayx').onclick=()=>{$('#sayf').hidden=true};
+/* ---------- chat de voz: som direto entre os celulares da mesa (WebRTC) ----------
+   O servidor da sala só leva o "aperto de mão", cifrado de ponta a ponta. */
+const VC=(()=>{
+ const da=!!(window.RTCPeerConnection&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.crypto&&crypto.subtle&&window.isSecureContext);
+ const ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}],te=new TextEncoder(),td=new TextDecoder();
+ let on=false,mudo=false,fita=null,track=null,sid='',kp=null,pk='',V=new Map(),vac=null,an=null,buf=null,meu=0,pede=false,porque='',visto=new Map(),K=new Map();
+ const b64=u=>{let s='';u=new Uint8Array(u);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)},un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ async function chave(k){if(!K.has(k))K.set(k,(async()=>crypto.subtle.deriveKey({name:'ECDH',public:await crypto.subtle.importKey('raw',un(k),{name:'ECDH',namedCurve:'P-256'},false,[])},kp.privateKey,{name:'AES-GCM',length:256},false,['encrypt','decrypt']))());return K.get(k)}
+ async function envia(p,o){const api=nroom&&nroom.sinal;if(!api||!on)return;const iv=crypto.getRandomValues(new Uint8Array(12)),c=await crypto.subtle.encrypt({name:'AES-GCM',iv},await chave(p.k),te.encode(JSON.stringify(o)));api.envia(p.id,JSON.stringify({f:myPid,s:sid,p:p.sid,k:pk,i:b64(iv),c:b64(c)}))}
+ const naMesa=id=>!!G&&G.P.some(p=>p.id===id);
+ function gente(){const m=new Map();if(nroom)for(const pe of nroom.peers()){const pr=pe.presence||{},v=pr.vz;if(typeof pr.pid==='string'&&pr.pid!==myPid&&v&&typeof v==='object'&&typeof v.s==='string'&&typeof v.k==='string'&&naMesa(pr.pid))m.set(pr.pid,v)}return m}
+ function fecha(p){if(p.pc){p.pc.onconnectionstatechange=p.pc.ontrack=null;try{p.pc.close()}catch(e){}p.pc=null}if(p.au){p.au.srcObject=null}p.ok=false;p.niv=0}
+ function solta(p){fecha(p);if(p.au)p.au.remove();V.delete(p.id)}
+ function novo(p){fecha(p);const pc=p.pc=new RTCPeerConnection({iceServers:ICE,bundlePolicy:'max-bundle'});p.t0=Date.now();p.caiu=0;
+  pc.ontrack=e=>{if(!p.au){p.au=document.createElement('audio');p.au.autoplay=true;p.au.playsInline=true;p.au.setAttribute('playsinline','');document.body.append(p.au)}p.au.srcObject=e.streams[0]||new MediaStream([e.track]);p.au.play().catch(()=>{})};
+  pc.onconnectionstatechange=()=>{if(p.pc!==pc)return;const s=pc.connectionState;p.ok=s==='connected';if(p.ok){p.n=0;p.caiu=0;p.falha=false;limita(pc)}else if(s==='failed')tenta(p);else if(s==='disconnected')p.caiu=Date.now();ui()};return pc}
+ const limita=pc=>{for(const s of pc.getSenders())try{const q=s.getParameters();if(q.encodings&&q.encodings[0]){q.encodings[0].maxBitrate=32000;s.setParameters(q).catch(()=>{})}}catch(e){}};
+ /* a conversa não subiu: quem tem o menor número tenta de novo, com calma */
+ function tenta(p){fecha(p);p.n++;p.prox=Date.now()+Math.min(15000,1200*p.n);if(p.n>=3)p.falha=true;if(!(myPid<p.id))envia(p,{t:'r'}).catch(()=>{});ui()}
+ const colhe=pc=>new Promise(r=>{if(pc.iceGatheringState==='complete')return r();const t=setTimeout(r,1800);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);r()}})});
+ const arruma=s=>({type:s.type,sdp:s.sdp.replace(/useinbandfec=1(?!;usedtx)/g,'useinbandfec=1;usedtx=1')});
+ async function liga(p){p.prox=Date.now()+9e9;const pc=novo(p);try{const tr=pc.addTransceiver('audio',{direction:'sendrecv'});if(track)await tr.sender.replaceTrack(track);await pc.setLocalDescription(arruma(await pc.createOffer()));await colhe(pc);if(p.pc===pc)await envia(p,{t:'o',n:p.t0,sdp:pc.localDescription.sdp})}catch(e){if(p.pc===pc)tenta(p)}finally{if(p.prox>8e15||p.pc===pc)p.prox=0}}
+ async function chega(txt){if(!on)return;let m,o;try{m=JSON.parse(txt);if(m.p!==sid||typeof m.f!=='string'||m.f===myPid||!naMesa(m.f))return;o=JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(m.i)},await chave(m.k),un(m.c))))}catch(e){return}
+  const p=pega(m.f,m.s,m.k);if(o.t==='r'){if(myPid<p.id&&Date.now()-p.t0>2500){fecha(p);p.prox=0}return}
+  if(o.t==='o'){const pc=novo(p);try{await pc.setRemoteDescription({type:'offer',sdp:o.sdp});const tr=pc.getTransceivers()[0];tr.direction='sendrecv';if(track)await tr.sender.replaceTrack(track);await pc.setLocalDescription(arruma(await pc.createAnswer()));await colhe(pc);if(p.pc===pc)await envia(p,{t:'a',n:o.n,sdp:pc.localDescription.sdp})}catch(e){if(p.pc===pc)tenta(p)}return}
+  if(o.t==='a'&&p.pc&&p.t0===o.n&&p.pc.signalingState==='have-local-offer')try{await p.pc.setRemoteDescription({type:'answer',sdp:o.sdp})}catch(e){tenta(p)}}
+ function pega(id,s,k){let p=V.get(id);if(p&&p.sid!==s){solta(p);p=null}if(!p){p={id,sid:s,k,pc:null,ok:false,n:0,t0:0,prox:0,niv:0,fala:0,visto:Date.now(),caiu:0};V.set(id,p)}return p}
+ function ronda(){
+  if(on&&(!nroom||LOCAL||(G&&!naMesa(myPid)&&G.ph!=='lobby'))){if(!nroom||LOCAL)return sai()}
+  const gs=gente(),t=Date.now();
+  for(const [id] of gs)if(!visto.has(id)){visto.set(id,1);if(visto.pronto&&scr==='game'){const q=G.P.find(p=>p.id===id);toast((q?q.n:'Alguém')+(on?' entrou na voz':' está no chat de voz. Toque no microfone para entrar.'))}}
+  for(const id of [...visto.keys()])if(!gs.has(id))visto.delete(id);visto.pronto=!!nroom&&!!G;
+  if(!on){ui();return}
+  if(nroom.sinal&&nroom.sinal.ouve!==chega)nroom.sinal.ouve=chega;
+  for(const [id,v] of gs){const p=pega(id,v.s,v.k);p.visto=t;p.mudo=!!v.m;if(myPid<id&&!p.pc&&t>=p.prox)liga(p);
+   if(p.pc)p.ok=p.pc.connectionState==='connected';if(p.pc&&p.pc.connectionState==='closed')tenta(p);else if(p.pc&&!p.ok&&t-p.t0>14000)tenta(p);else if(p.caiu&&t-p.caiu>6000){p.caiu=0;tenta(p)}}
+  for(const p of [...V.values()])if(!gs.has(p.id)&&t-p.visto>(p.ok?20000:4000))solta(p);
+  ui()}
+ async function mic(){try{fita=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});track=fita.getAudioTracks()[0]||null;porque='';if(track){track.enabled=!mudo;track.onended=()=>{track=null;porque='O microfone foi desligado. Toque no botão para ligar de novo.';ui();pub()}}
+   try{vac=vac||new (window.AudioContext||window.webkitAudioContext)();vac.resume().catch(()=>{});an=vac.createAnalyser();an.fftSize=512;buf=new Uint8Array(512);vac.createMediaStreamSource(fita).connect(an)}catch(e){an=null}
+   for(const p of V.values())if(p.pc)for(const tr of p.pc.getTransceivers())tr.sender.replaceTrack(track).catch(()=>{});return true}
+  catch(e){track=null;const n=e&&e.name;porque=n==='NotFoundError'?'Não achei microfone neste aparelho. Você só ouve a turma.':n==='NotReadableError'?'Outro aplicativo está usando o microfone. Você só ouve a turma.':'O microfone está bloqueado. Você só ouve a turma. Para falar, libere o microfone nas permissões do site e toque de novo.';return false}}
+ async function entra(){if(on||pede||!nroom||!da)return;pede=true;ui();
+  try{const destrava=document.createElement('audio');destrava.play&&destrava.play().catch(()=>{});kp=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},false,['deriveKey']);pk=b64(await crypto.subtle.exportKey('raw',kp.publicKey));K=new Map();sid=Math.random().toString(36).slice(2,10);mudo=false;await mic();if(!nroom){corta();return}on=true;nroom.sinal.ouve=chega;pub();ronda();if(porque)toast(porque);else toast('Você está no chat de voz')}
+  catch(e){on=false;corta();toast('Não deu para ligar a voz neste navegador.')}finally{pede=false;ui()}}
+ function corta(){if(fita)for(const t of fita.getTracks()){t.onended=null;t.stop()}fita=track=an=null;meu=0;if(vac){vac.close().catch(()=>{});vac=null}}
+ function sai(){for(const p of [...V.values()])solta(p);corta();const era=on;on=false;mudo=false;porque='';if(era&&nroom){pub()}ui()}
+ async function toca(){if(pede)return;if(!on)return entra();if(!track){pede=true;const ok=await mic();pede=false;toast(ok?'Microfone ligado':porque);pub();ui();return}mudo=!mudo;track.enabled=!mudo;pub();ui();toast(mudo?'Microfone desligado. A turma não ouve você.':'Microfone ligado')}
+ /* quem está falando agora */
+ function mede(){const t=Date.now();if(!on){pinta();return}if(an&&track&&!mudo){an.getByteTimeDomainData(buf);let s=0;for(const v of buf)s+=(v-128)*(v-128);const r=Math.sqrt(s/buf.length)/128;if(r>.022)meu=t}
+  for(const p of V.values()){if(!p.pc||!p.ok)continue;let n=0;try{for(const r of p.pc.getReceivers()){const s=r.getSynchronizationSources&&r.getSynchronizationSources()[0];if(s&&t-s.timestamp<700&&s.audioLevel!==undefined)n=Math.max(n,s.audioLevel)}}catch(e){}p.niv=n;if(n>.012)p.fala=t}pinta()}
+ const fala=id=>{const t=Date.now();if(!on)return false;if(id===myPid)return !!track&&!mudo&&t-meu<450;const p=V.get(id);return !!p&&p.ok&&t-p.fala<450},alguem=()=>{if(!on)return false;for(const p of V.values())if(p.ok&&Date.now()-p.fala<900)return true;return false};
+ const estado=id=>{if(id===myPid)return on?(track&&!mudo?'on':'mudo'):'';const v=gente().get(id);if(!v)return'';if(!on)return'on';const p=V.get(id);return p&&p.falha&&!p.ok?'falha':p&&p.ok?(v.m?'mudo':'on'):'liga'};
+ function pinta(){if(!G||LOCAL)return;const els=scr==='game'?$('#pl').children:scr==='lobby'?$('#lP').children:[];for(let i=0;i<els.length&&i<G.P.length;i++){const id=G.P[i].id,e=estado(id),f=e==='on'&&fala(id);if(els[i].dataset.vz!==e)els[i].dataset.vz=e;els[i].classList.toggle('fala',f)}
+  for(const b of document.querySelectorAll('.vzb'))b.classList.toggle('fala',fala(myPid))}
+ const IC={on:'<path d="M12 3a3.4 3.4 0 0 1 3.4 3.4v5.2a3.4 3.4 0 0 1-6.8 0V6.4A3.4 3.4 0 0 1 12 3z" fill="currentColor"/><path d="M5.6 11.2a6.4 6.4 0 0 0 12.8 0M12 17.6V21M8.6 21h6.8" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>',mudo:'<path d="M12 3a3.4 3.4 0 0 1 3.4 3.4v5.2a3.4 3.4 0 0 1-6.8 0V6.4A3.4 3.4 0 0 1 12 3z" fill="currentColor"/><path d="M5.6 11.2a6.4 6.4 0 0 0 12.8 0M12 17.6V21M8.6 21h6.8" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M4 3.5L20 20.5" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>',ouve:'<path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2" stroke="currentColor" stroke-width="2.3" fill="none"/><rect x="3" y="13" width="5" height="7.4" rx="2" fill="currentColor"/><rect x="16" y="13" width="5" height="7.4" rx="2" fill="currentColor"/>'},svg=k=>`<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${IC[k]}</svg>`;
+ let uk='';
+ function ui(){const cab=da&&!LOCAL&&!!nroom&&!!nroom.sinal&&(scr==='lobby'||scr==='game')&&naMesa(myPid),gs=cab?gente():new Map(),n=gs.size+(on?1:0),e=pede?'pede':!on?'fora':!track?'ouve':mudo?'mudo':'on',ruim=on?[...V.values()].filter(p=>p.falha&&!p.ok&&gs.has(p.id)).map(p=>(G.P.find(q=>q.id===p.id)||{}).n).filter(Boolean):[],k=[cab,n,e,ruim.join(),porque,scr].join('|');if(k===uk)return;uk=k;
+  $('#vzg').hidden=!cab||scr!=='game';$('#lVz').hidden=!cab;
+  const ic=e==='mudo'?'mudo':e==='ouve'?'ouve':'on',rot={fora:'Entrar no chat de voz',pede:'Ligando o microfone',on:'Desligar meu microfone',mudo:'Ligar meu microfone',ouve:'Tentar ligar o microfone'}[e];
+  for(const b of document.querySelectorAll('.vzb')){b.className='vzb e-'+e+(e==='fora'&&n?' chama':'');b.setAttribute('aria-label',rot);b.innerHTML=svg(ic)+(b.id==='lVzB'?`<b>${{fora:'Entrar no chat de voz',pede:'Ligando...',on:'Microfone ligado',mudo:'Microfone desligado',ouve:'Só ouvindo'}[e]}</b>`:`<b>${e==='fora'?'Voz':''}${n?(e==='fora'?' ':'')+n:''}</b>`)}
+  for(const b of document.querySelectorAll('.vzx'))b.hidden=!on;
+  $('#lVzT').textContent=ruim.length?`Sem ligação de voz com ${ruim.join(' e ')}. Tentando de novo. Se não voltar, troque entre Wi-Fi e dados móveis.`:porque||(e==='fora'?(n?`${n===1?'1 pessoa já está':n+' pessoas já estão'} na voz. Toque para entrar.`:''):n>1?'':'Só você por enquanto. Cada um precisa tocar aqui no próprio celular.')}
+ for(const b of document.querySelectorAll('.vzb'))b.addEventListener('click',toca);for(const b of document.querySelectorAll('.vzx'))b.addEventListener('click',()=>{sai();toast('Você saiu do chat de voz')});
+ setInterval(ronda,700);setInterval(mede,110);addEventListener('pagehide',()=>{for(const p of V.values())fecha(p)});
+ return{da,entra,sai,toca,fala,alguem,estado,pres:()=>on?{s:sid,k:pk,m:!track||mudo?1:0}:null,get on(){return on},get mudo(){return mudo},get V(){return V},get track(){return track}}})();
 setInterval(vUI,1500);
 $('#mic').innerHTML=chatSvg+'<span>Chat</span>';
 /* ---------- sons criados no próprio jogo (Web Audio, sem arquivos) ---------- */
@@ -1933,7 +2026,7 @@ function mixa(){
  const m={praia:0,mata:0,tarde:0,musica:0,batuque:0},f=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
  if(sndM===2){const jogo=scr==='game'&&G,p=jogo?G.P.reduce((a,q)=>Math.max(a,q.p),0)/(G.len-1):0,festa=$('#party').classList.contains('on'),chute=$('#guess').classList.contains('on'),quieto=jogo&&performance.now()-escT<700;
   if(!quieto){m.praia=.32*(1-f(.12,.42,p));m.mata=.34*f(.1,.4,p)*(1-f(.72,.95,p));m.tarde=.34*f(.7,.95,p);if(!festa){const k=(jogo?.21:.36)*(chute?.22:1);m.musica=k;m.batuque=jogo&&G.ph==='play'&&p>.7?k*.75:0}}}
- SOM.fundo(m)}
+ /* com gente conversando, o fundo abaixa */if(VC.on){const k=VC.alguem()?.28:.6;for(const q in m)m[q]*=k}SOM.fundo(m)}
 setInterval(mixa,200);
 const sndSvg=m=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${m===2?'<path d="M9 18V6l11-2.5V15.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round"/><ellipse cx="6.4" cy="18" rx="3.4" ry="2.7" fill="currentColor"/><ellipse cx="17.4" cy="15.6" rx="3.4" ry="2.7" fill="currentColor"/>':'<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>'+(m?'<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>':'<path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>')}</svg>`;
 function sndUI(){document.querySelectorAll('.snd').forEach(b=>{b.innerHTML=sndSvg(sndM);b.setAttribute('aria-label',['Som desligado. Toque para ligar música e efeitos','Só efeitos. Toque para desligar o som','Música e efeitos. Toque para deixar só os efeitos'][sndM]);b.classList.toggle('offs',!sndM)})}
