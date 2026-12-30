@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <title>Matilha Teste (com bots)</title>
+<script>(function(){var V='30.12.0814';if(!/github\.io$/.test(location.hostname)&&!/teste-versao/.test(location.search))return;var k='matilha.v';
+fetch('versao.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():V}).then(function(n){n=n.trim();if(!n||n===V||n.length>20)return;var j='';try{j=sessionStorage.getItem(k)||''}catch(e){return}if(j===n)return;if(document.querySelector('#game.on,#lobby.on'))return;try{sessionStorage.setItem(k,n)}catch(e){return}
+var u=location.pathname+'?v='+encodeURIComponent(n)+location.hash;fetch(location.pathname,{cache:'reload'}).catch(function(){}).then(function(){location.replace(u)})}).catch(function(){})})();</script>
 <meta name="claude:search" content="Matilha Barra Bonita: jogo online de dedução social em 3D para jogar com amigos pelo celular. Os cachorros andam pela casa e pelo quintal fazendo tarefas, mas um deles é um gato disfarçado que pega os outros escondido. Quem acha alguém desmaiado denuncia, todos discutem e votam em quem vai pro canil. Movimento com o dedo, sala online com código, modo ao vivo, demo com bots.">
 <meta name="theme-color" content="#14123a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -337,6 +340,7 @@ dialog{background:linear-gradient(#38337a,#211d4e)}
 @keyframes iplate{0%,100%{transform:none}50%{transform:scale(1.06)}}
 .mgp.fim{text-align:center;overflow:hidden}.mgp.fim h4{color:#2f8a4a;font-size:40px;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}.fim .big{position:relative;display:grid;place-items:center;height:150px}.fim .big>svg{animation:pop .4s cubic-bezier(.3,1.7,.5,1)}.fim .big i{position:absolute;left:50%;top:50%;width:10px;height:7px;border-radius:2px}
 .fim .big b{position:absolute;left:calc(50% + 18px);bottom:14px;width:46px;height:46px;border-radius:50%;background:#3fb862;border:4px solid #fff;animation:pop .4s .15s cubic-bezier(.3,1.7,.5,1) backwards}.fim .big b path{fill:none;stroke:#fff;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:risca .35s .3s both}@keyframes risca{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#ver{position:absolute;left:12px;top:max(8px,env(safe-area-inset-top));z-index:3;font:600 11px Barlow,sans-serif;color:#cfd3ff;opacity:.7;pointer-events:none}
 @media(min-width:700px){.avs{grid-template-columns:repeat(9,minmax(0,1fr))}.plist{grid-template-columns:1fr 1fr 1fr}}
 @media(min-width:900px){
  #home .wrap,#prof .wrap,#lobby .wrap,#lset .wrap{max-width:none;flex-direction:row;align-items:center;gap:24px;padding:24px 5vw}
@@ -349,7 +353,7 @@ dialog{background:linear-gradient(#38337a,#211d4e)}
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
 
-<section id="home" class="on">
+<section id="home" class="on"><small id="ver">versão 30.12.0814</small>
  <div class="wrap">
   <div class="hero"><h1 class="logo">MATILHA<span>VERSÃO DE TESTE · COM BOTS NA SALA</span></h1></div>
   <div class="sp"></div>
